@@ -92,6 +92,10 @@
     badge.textContent = fresh ? "live · " + ago(age) : "last seen " + ago(age);
     badge.hidden = false;
 
+    var big = { uptime: s.uptime_days + " d", cpu: s.cpu + "%", ram: s.ram + "%", backup: s.backup_ok ? "✓ ok" : "✗ failed" };
+    tile.querySelectorAll("[data-v]").forEach(function (el) { el.textContent = big[el.dataset.v]; });
+
+    if (vitals) {
     vitals.textContent = "";
     vital("up", s.uptime_days + "d");
     vital("cpu", s.cpu + "%");
@@ -99,6 +103,7 @@
     vital("backup", s.backup_ok ? "✓" : "✗");
     vitals.lastChild.remove();
     vitals.hidden = false;
+    }
 
     if (Array.isArray(d.spark) && d.spark.length) {
       spark.textContent = "";
