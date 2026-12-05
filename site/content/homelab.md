@@ -33,5 +33,3 @@ My homelab is one small-form-factor PC under a desk running [Proxmox VE](https:/
 - TODO: backups off-site (3-2-1)
 - TODO: move more of the setup into Terraform
 - TODO: monitoring and alerts beyond "the TV stopped working"
-
-Write-ups about the lab will go on the [blog](/blog/).

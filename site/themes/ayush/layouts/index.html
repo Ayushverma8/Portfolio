@@ -4,14 +4,4 @@
   {{ with .Params.tagline }}<p class="tagline mono">{{ . }}</p>{{ end }}
   <div class="prose">{{ .Content }}</div>
 </section>
-
-{{ $posts := where site.RegularPages "Section" "blog" }}
-<section class="block">
-  <h2 class="block-title"><span class="mono muted">$ ls -t</span> ~/blog <a class="more mono" href="{{ "/blog/" | relURL }}">all posts →</a></h2>
-  {{ range first 3 $posts }}
-    {{ partial "post-card.html" . }}
-  {{ else }}
-    <p class="muted">No posts yet.</p>
-  {{ end }}
-</section>
 {{ end }}

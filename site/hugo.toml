@@ -3,36 +3,25 @@ locale = "en-CA"
 title = "Ayush Verma"
 theme = "ayush"
 enableRobotsTXT = true
+disableKinds = ["taxonomy", "term", "rss"]
 
 [markup.highlight]
   noClasses = false
 
 [menus]
   [[menus.main]]
-    name = "blog"
-    url = "/blog/"
-    weight = 10
-  [[menus.main]]
     name = "homelab"
     url = "/homelab/"
-    weight = 20
+    weight = 10
   [[menus.main]]
     name = "rides"
     url = "/rides/"
-    weight = 25
-  [[menus.main]]
-    name = "resume"
-    url = "/resume/"
-    weight = 30
-  [[menus.main]]
-    name = "now"
-    url = "/now/"
-    weight = 40
+    weight = 20
   [[menus.main]]
     name = "contact"
     url = "/contact/"
-    weight = 50
+    weight = 30
 
 [params]
-  description = "Ayush Verma: homelab, infrastructure, and notes."
+  description = "Ayush Verma: infrastructure, a homelab, and a lot of kilometres on the bike."
   repo = "https://github.com/Ayushverma8/Portfolio"

@@ -143,7 +143,7 @@ h3 { font-size: 1.1rem; margin: 1.75rem 0 0.5rem; }
 .block-title .muted { margin-right: 0.35rem; }
 
 .page-header { margin-bottom: 1.5rem; }
-.meta { margin: 0; }
+.meta { margin: 0; font-size: 0.8rem; }
 
 .prose p, .prose ul, .prose ol { margin: 0 0 1rem; }
 .prose code {
@@ -166,16 +166,6 @@ h3 { font-size: 1.1rem; margin: 1.75rem 0 0.5rem; }
 .prose table { border-collapse: collapse; width: 100%; margin-bottom: 1rem; font-size: 0.95rem; }
 .prose th, .prose td { border-bottom: 1px solid var(--border); padding: 0.4rem 0.5rem; text-align: left; }
 
-/* Lists of posts */
-.post-list { list-style: none; padding: 0; margin: 0; }
-.post-list li {
-  display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem;
-  padding: 0.45rem 0; border-bottom: 1px dashed var(--border);
-}
-@media (max-width: 30rem) {
-  .post-list li { grid-template-columns: 1fr; gap: 0; }
-}
-
 /* Callouts (homepage link boxes) */
 .callout {
   position: relative;
@@ -192,28 +182,11 @@ h3 { font-size: 1.1rem; margin: 1.75rem 0 0.5rem; }
 }
 .callout-body > :last-child { margin-bottom: 0; }
 
-/* Post cards */
-.card {
-  padding: 1rem 1.1rem; margin: 0 0 0.9rem;
-  border: 1px solid var(--border); border-radius: 8px;
-  transition: border-color 0.15s ease, transform 0.15s ease;
-}
-.card:hover { border-color: var(--accent); }
-@media (prefers-reduced-motion: no-preference) { .card:hover { transform: translateY(-1px); } }
-.card-title { font-size: 1.1rem; margin: 0 0 0.35rem; }
-.card-title a { color: var(--fg); text-decoration: none; }
-.card-title a:hover { color: var(--link); }
-.card-summary { margin: 0 0 0.5rem; color: var(--muted); font-size: 0.95rem; }
-.meta { font-size: 0.8rem; }
-.tag { color: var(--accent); text-decoration: none; }
-.tag:hover { text-decoration: underline; }
-
 .block-title { display: flex; align-items: baseline; gap: 0.35rem; }
 .more { margin-left: auto; font-size: 0.8rem; font-weight: 400; text-decoration: none; }
 
-/* Year groups and tag cloud */
+/* Year headings (rides) */
 .year-title { font-size: 0.95rem; color: var(--accent-2); margin: 2rem 0 0.25rem; }
-.tag-cloud { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
 
 /* Footer */
 .site-footer {

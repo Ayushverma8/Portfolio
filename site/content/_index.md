@@ -13,9 +13,6 @@ Here's my [homelab](/homelab/): what runs at home, and why.
 {{< callout label="~/rides" >}}
 {{< rides "km" >}} km on the bike since {{< rides "first" >}}. [See the season →](/rides/)
 {{< /callout >}}
-{{< callout label="~/work" >}}
-My [resume](/resume/), and what I'm doing [now](/now/).
-{{< /callout >}}
 {{< callout label="~/contact" >}}
 Want to talk? Here's [how to reach me](/contact/).
 {{< /callout >}}

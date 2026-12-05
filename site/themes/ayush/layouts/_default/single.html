@@ -2,7 +2,6 @@
 <article>
   <header class="page-header">
     <h1>{{ .Title }}</h1>
-    {{ if eq .Section "blog" }}{{ partial "post-meta.html" . }}{{ end }}
   </header>
   <div class="prose">{{ .Content }}</div>
 </article>
