@@ -113,12 +113,21 @@
     }
   }
 
+  function unavailable() {
+    if (badge.classList.contains("fresh") || badge.classList.contains("stale")) return;
+    badge.className = "live-badge mono waiting";
+    badge.textContent = "status unavailable";
+  }
+
   function load() {
     if (document.visibilityState === "hidden") return;
     fetch("/api/status", { cache: "no-cache" })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) { if (d && d.latest && d.latest.up) render(d); })
-      .catch(function () {});
+      .then(function (d) {
+        if (d && d.latest && d.latest.up) render(d);
+        else unavailable();
+      })
+      .catch(unavailable);
   }
   load();
   setInterval(load, 60000);

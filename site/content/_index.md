@@ -2,17 +2,8 @@
 title: "Ayush Verma"
 wide: true
 tagline: "infrastructure on weekdays, trails on weekends"
-fetch:
-  - { k: "host",    v: "toronto, canada 🍁" }
-  - { k: "role",    v: "infrastructure & devops" }
-  - { k: "offline", v: "bikes · books · biryani" }
-  - { k: "motto",   v: "break it at home first" }
 stack: ["proxmox", "terraform", "docker", "k3s", "caddy", "tailscale", "adguard", "cloudflare", "linux", "bash", "python"]
 services: ["dns", "proxy", "vpn", "dashboard", "media", "files", "notify", "dev-vm"]
-wins:
-  - { place: "1st / 328", event: "Unilever Datathon", year: "2019" }
-  - { place: "1st", event: "GUVI Tech Hackathon", year: "2018" }
-  - { place: "2nd / 210", event: "Coviam Botathon", year: "2018" }
 timeline:
   - { year: "2016", what: "hand-written HTML" }
   - { year: "2019", what: "first Hugo site" }

@@ -232,7 +232,7 @@ h3 { font-size: 1.1rem; margin: 1.75rem 0 0.5rem; }
 /* ===== Homepage ===== */
 body.wide { max-width: 62rem; }
 
-.h2-hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2.5rem; align-items: center; padding: 2.5rem 0 0.5rem; }
+.h2-hero { max-width: 44rem; padding: 2.5rem 0 0.5rem; }
 .h2-hero h1 { font-size: clamp(2.4rem, 5vw, 3.4rem); margin: 0 0 0.3rem; letter-spacing: -0.03em; }
 .h2-cta { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.2rem; font-size: 0.85rem; }
 .h2-cta a { text-decoration: none; padding: 0.4rem 0.75rem; border: 1px solid var(--border); border-radius: 6px; color: var(--fg); background: var(--bg-soft); }
@@ -240,33 +240,11 @@ body.wide { max-width: 62rem; }
 .h2-cta a:last-child { background: var(--accent); color: var(--bg); border-color: var(--accent); }
 .h2-cta a:last-child:hover { background: var(--accent-2); border-color: var(--accent-2); color: #fff; }
 
-/* neofetch card */
-.fetch {
-  display: grid; grid-template-columns: 3.4rem 1fr; gap: 1.4rem; align-items: center;
-  background: var(--bg-soft); border: 1px solid var(--border); border-radius: 12px;
-  padding: 1.6rem 1.7rem; font-size: 0.85rem; line-height: 2;
-  box-shadow: 0 1px 0 var(--border), 0 18px 40px -24px rgba(0,0,0,0.35);
-}
-.fetch-logo svg { width: 100%; fill: var(--accent-2); filter: drop-shadow(0 4px 10px rgba(184,53,42,0.25)); }
-.fetch-title b { color: var(--accent); }
-.fetch-rule { border-top: 1px dashed var(--muted); opacity: 0.5; margin: 0.5rem 0 0.7rem; width: 8.5rem; }
-.fetch dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.15rem 1.2rem; margin: 0; }
-.fetch dt { color: var(--accent-2); font-weight: 600; }
-.fetch dd { margin: 0; white-space: nowrap; }
-.fetch-swatch { display: flex; gap: 0; margin-top: 1rem; }
-.fetch-swatch i { width: 1.2rem; height: 0.7rem; }
-.fetch-swatch i:nth-child(1) { background: var(--fg); } .fetch-swatch i:nth-child(2) { background: var(--accent-2); }
-.fetch-swatch i:nth-child(3) { background: var(--accent); } .fetch-swatch i:nth-child(4) { background: var(--link); }
-.fetch-swatch i:nth-child(5) { background: var(--muted); } .fetch-swatch i:nth-child(6) { background: var(--border); }
-.s-winter { display: none; }
-:root[data-season="winter"] .s-winter { display: inline; }
-:root[data-season="winter"] .s-summer { display: none; }
-
 /* bento grid */
 .bento {
   display: grid; gap: 1rem; margin: 0 0 1rem;
   grid-template-columns: repeat(6, 1fr);
-  grid-template-areas: "lab lab rides rides wins wins" "stack stack stack since since since";
+  grid-template-areas: "lab lab lab rides rides rides" "stack stack stack since since since";
 }
 .tile {
   position: relative; display: block; padding: 1.1rem 1.2rem 1.2rem;
@@ -279,7 +257,7 @@ a.tile:hover { border-color: var(--accent); box-shadow: 0 14px 30px -22px rgba(0
 .tile h2 { font-size: 1.15rem; margin: 0.25rem 0 0.8rem; }
 .tile-label { font-size: 0.75rem; font-weight: 600; color: var(--accent-2); }
 .tile .more { position: absolute; right: 1.2rem; bottom: 1rem; font-size: 0.75rem; color: var(--link); }
-.t-lab { grid-area: lab; } .t-rides { grid-area: rides; } .t-wins { grid-area: wins; }
+.t-lab { grid-area: lab; } .t-rides { grid-area: rides; }
 .t-stack { grid-area: stack; } .t-since { grid-area: since; }
 
 .svc { list-style: none; padding: 0; margin: 0 0 1.4rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem 0.75rem; font-size: 0.78rem; }
@@ -300,10 +278,6 @@ a.tile:hover { border-color: var(--accent); box-shadow: 0 14px 30px -22px rgba(0
 .spark-l { display: flex; justify-content: space-between; font-size: 0.65rem; color: var(--muted); margin-bottom: 0.7rem; }
 .t-rides .goal-head { font-size: 0.75rem; color: var(--muted); }
 
-.wins { list-style: none; padding: 0; margin: 0; font-size: 0.9rem; }
-.wins li { padding: 0.35rem 0; border-bottom: 1px dashed var(--border); }
-.wins li:last-child { border: 0; }
-.wins b { color: var(--accent-2); margin-right: 0.4rem; }
 
 .chips { list-style: none; padding: 0; margin: 0.6rem 0 0; display: flex; flex-wrap: wrap; gap: 0.45rem; font-size: 0.78rem; }
 .chips li { padding: 0.25rem 0.6rem; border: 1px solid var(--border); border-radius: 99px; background: var(--bg); }
@@ -317,20 +291,13 @@ a.tile:hover { border-color: var(--accent); box-shadow: 0 14px 30px -22px rgba(0
 .timeline b { display: block; color: var(--fg); font-size: 0.85rem; }
 
 @media (max-width: 52rem) {
-  .h2-hero { grid-template-columns: 1fr; gap: 1.5rem; }
-  .bento { grid-template-columns: 1fr 1fr; grid-template-areas: "lab rides" "wins wins" "stack stack" "since since"; }
+  .bento { grid-template-columns: 1fr; grid-template-areas: "lab" "rides" "stack" "since"; }
 }
 @media (max-width: 34rem) {
-  .bento { grid-template-columns: 1fr; grid-template-areas: "lab" "rides" "wins" "stack" "since"; }
   .timeline { grid-template-columns: 1fr 1fr; row-gap: 1rem; }
   .timeline::before { display: none; }
 }
 
-@media (max-width: 34rem) {
-  .fetch { grid-template-columns: 1fr; gap: 0.6rem; padding: 1.3rem 1.3rem; }
-  .fetch-logo svg { width: 2.4rem; }
-  .fetch dd { white-space: normal; }
-}
 
 /* Toronto waterfront landscape */
 :root { --city: #8aa6b4; --lake: #c9dde3; --shine: #ffffff; --island: #2d6a4f; --win: transparent; --sky-dot: transparent; --snow: #ffffff; --boat: #f7f5ef; }
@@ -338,7 +305,7 @@ a.tile:hover { border-color: var(--accent); box-shadow: 0 14px 30px -22px rgba(0
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) { --city: #1f2d35; --lake: #0d1a20; --shine: #f2c14e; --island: #183527; --win: #f2c14e; --sky-dot: #dfe9e3; --snow: #cfdcd5; --boat: #c9d4ce; }
 }
-.landscape { margin: 1.5rem -1.25rem 1rem; }
+.landscape { margin: 0.5rem -1.25rem 1.25rem; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .landscape svg { display: block; width: 100%; height: clamp(120px, 20vw, 210px); }
 .landscape .city { fill: var(--city); }
 .landscape .cranes { stroke: var(--city); stroke-width: 1.4; fill: none; }
@@ -350,15 +317,12 @@ a.tile:hover { border-color: var(--accent); box-shadow: 0 14px 30px -22px rgba(0
 .landscape .island-snow { display: none; }
 :root[data-season="winter"] .landscape .island-snow { display: inline; }
 .landscape .island-snow .cap { fill: var(--snow); transform: scale(0.8, 0.28); transform-box: fill-box; transform-origin: 50% 0; opacity: 0.8; }
-.landscape .trail { stroke: var(--bg); stroke-width: 1.2; stroke-dasharray: 6 5; opacity: 0.5; }
 .landscape .stars circle, .landscape .moon { fill: var(--sky-dot); }
 .landscape .ferry, .landscape .sail { fill: var(--boat); }
 .landscape .ferry { transform: translate(140px, 150px); }
 .landscape .sail { transform: translate(760px, 146px); }
-.landscape .rider { fill: none; stroke: var(--accent-2); stroke-width: 1.6; stroke-linecap: round; }
 @media (prefers-reduced-motion: no-preference) {
-  .landscape .rider { animation: ride 30s linear infinite; }
-  @keyframes ride { from { transform: translateX(-340px); } to { transform: translateX(660px); } }
+    @keyframes ride { from { transform: translateX(-340px); } to { transform: translateX(660px); } }
   .landscape .ferry { animation: ferry 70s linear infinite; }
   @keyframes ferry { from { transform: translate(-60px, 150px); } to { transform: translate(980px, 150px); } }
   .landscape .sail { animation: sail 9s ease-in-out infinite alternate; }
@@ -375,10 +339,12 @@ a.tile:hover { border-color: var(--accent); box-shadow: 0 14px 30px -22px rgba(0
 .live-badge::before { content: "●"; margin-right: 0.35rem; }
 .live-badge.fresh::before { color: var(--accent); }
 .live-badge.stale::before { color: #d99a1e; }
+.live-badge.waiting::before { content: "○"; }
 .vitals { font-size: 0.7rem; line-height: 1.6; color: var(--muted); margin: -0.6rem 0 0.6rem; }
 .vitals b { color: var(--fg); font-weight: 600; }
 .avail { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1.6rem; }
 .avail-bars { flex: 1; display: flex; align-items: flex-end; gap: 1px; height: 14px; }
 .avail-bars span { flex: 1; background: var(--accent); border-radius: 1px; opacity: 0.8; min-height: 2px; }
 .avail-bars span.bad { background: var(--accent-2); }
+.avail-bars span.empty { background: var(--border); height: 30%; opacity: 1; }
 .avail .mono { font-size: 0.68rem; color: var(--muted); white-space: nowrap; }
