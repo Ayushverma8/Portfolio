@@ -1,0 +1,11 @@
+{{ define "main" }}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+</header>
+{{ with .Pages }}
+  {{ partial "post-list.html" . }}
+{{ else }}
+  <p class="muted">Nothing here yet.</p>
+{{ end }}
+{{ end }}

@@ -1,8 +1,30 @@
 baseURL = "https://ayush.ca/"
-languageCode = "en-ca"
+locale = "en-CA"
 title = "Ayush Verma"
 theme = "ayush"
 enableRobotsTXT = true
+
+[menus]
+  [[menus.main]]
+    name = "blog"
+    url = "/blog/"
+    weight = 10
+  [[menus.main]]
+    name = "homelab"
+    url = "/homelab/"
+    weight = 20
+  [[menus.main]]
+    name = "resume"
+    url = "/resume/"
+    weight = 30
+  [[menus.main]]
+    name = "now"
+    url = "/now/"
+    weight = 40
+  [[menus.main]]
+    name = "contact"
+    url = "/contact/"
+    weight = 50
 
 [params]
   description = "Ayush Verma: homelab, infrastructure, and notes."
