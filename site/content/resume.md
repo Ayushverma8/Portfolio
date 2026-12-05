@@ -5,7 +5,7 @@ description: "Experience, skills and things I've built."
 
 TODO: one-paragraph summary. Draft from your 2021 site: *I design, build and optimize smart, fault-tolerant systems. DevOps is home, and Bash and Python are my everyday tools.*
 
-Full history on [LinkedIn](https://www.linkedin.com/in/ayushverma8/). A PDF version is on request.
+Full history on [LinkedIn](https://www.linkedin.com/in/ayushverma8/).
 
 ## Experience
 
