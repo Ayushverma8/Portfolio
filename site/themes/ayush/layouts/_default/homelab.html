@@ -1,44 +1,68 @@
 {{ define "main" }}
-<header class="page-header">
+<header class="page-hero">
+  <span class="tile-label mono">~/homelab</span>
   <h1>{{ .Title }}</h1>
   <div class="prose lead">{{ .Content }}</div>
-  <p class="meta muted">{{ .Params.hardware }}</p>
+  <p class="hw mono">{{ .Params.hardware }}</p>
 </header>
 
-<section class="status" data-live aria-label="Live status">
-  <div class="status-top">
-    <span class="live-badge" data-live-badge>connecting…</span>
-    <span class="vitals" data-vitals></span>
+<section class="tile lab-panel" data-live aria-label="Live status">
+  <div class="panel-head">
+    <h2>Live status</h2>
+    <span class="live-badge mono waiting" data-live-badge>connecting…</span>
   </div>
-  <div class="avail"><div class="avail-bars" data-spark>{{ range seq 48 }}<span class="empty"></span>{{ end }}</div><span class="mono" data-avail-text>24 h</span></div>
-
-  <h2>What runs</h2>
-  <ul class="svc-list">
+  <div class="vstats">
+    <div class="vstat"><span class="mono">uptime</span><b data-v="uptime">—</b></div>
+    <div class="vstat"><span class="mono">cpu</span><b data-v="cpu">—</b></div>
+    <div class="vstat"><span class="mono">ram</span><b data-v="ram">—</b></div>
+    <div class="vstat"><span class="mono">backup</span><b data-v="backup">—</b></div>
+  </div>
+  <div class="avail" data-avail><div class="avail-bars" data-spark>{{ range seq 48 }}<span class="empty"></span>{{ end }}</div><span class="mono" data-avail-text>24 h · —</span></div>
+  <ul class="svc-cards">
     {{- range .Params.services }}
-    <li data-role="{{ .role }}"><span class="role"><i></i>{{ .role }}</span><span class="tech">{{ .tech }}</span><span class="why">{{ .why }}</span></li>
+    <li data-role="{{ .role }}">
+      <div class="svc-top"><i></i><span class="mono">{{ .role }}</span><span class="svc-tech mono">{{ .tech }}</span></div>
+      <p>{{ .why }}</p>
+    </li>
     {{- end }}
   </ul>
-  <p class="meta muted" style="margin-top:0.8rem">{{ .Params.also }}</p>
+  <p class="muted small">{{ .Params.also }}</p>
 </section>
 
-<h2>Things I built on it</h2>
-<div class="builds">
-  {{- range .Params.projects }}
-  <h3>{{ .title }}</h3>
-  <p>{{ .body }}</p>
-  <p class="tags">{{ delimit .tags " · " }}</p>
-  {{- end }}
+<section class="block-sec">
+  <h2 class="sec-title"><span class="mono muted">$ ls</span> ~/homelab/projects</h2>
+  <div class="proj-grid">
+    {{- range .Params.projects }}
+    <article class="tile proj">
+      <span class="tile-label mono">~/{{ .name }}</span>
+      <h3>{{ .title }}</h3>
+      <p>{{ .body }}</p>
+      <ul class="chips mono">{{ range .tags }}<li>{{ . }}</li>{{ end }}</ul>
+    </article>
+    {{- end }}
+  </div>
+</section>
+
+<div class="two-col">
+  <section class="tile">
+    <span class="tile-label mono">~/homelab/diagram</span>
+    {{ partial "homelab-diagram.html" . }}
+  </section>
+  <section class="tile">
+    <span class="tile-label mono">~/homelab/uptime</span>
+    <h2>How it stays up</h2>
+    <ol class="steps">{{ range .Params.care }}<li><b>{{ .t }}</b><span>{{ .d }}</span></li>{{ end }}</ol>
+  </section>
 </div>
 
-<h2>How it fits together</h2>
-{{ partial "homelab-diagram.html" . }}
+<section class="tile">
+  <span class="tile-label mono">~/homelab/rules</span>
+  <ul class="rules rules-row">{{ range .Params.rules }}<li><b>{{ .t }}</b><span>{{ .d }}</span></li>{{ end }}</ul>
+</section>
 
-<h2>How it stays up</h2>
-<ol class="plain">{{ range .Params.care }}<li><b>{{ .t }}.</b> {{ .d }}</li>{{ end }}</ol>
-
-<h2>Rules I try to follow</h2>
-<ul class="plain">{{ range .Params.rules }}<li><b>{{ .t }}.</b> {{ .d }}</li>{{ end }}</ul>
-
-<h2>Lab log</h2>
-<dl class="log">{{ range .Params.log }}<dt>{{ .d }}</dt><dd>{{ .t }}</dd>{{ end }}</dl>
+<section class="tile">
+  <span class="tile-label mono">~/homelab/changelog</span>
+  <h2>Lab log</h2>
+  <ol class="lablog">{{ range .Params.log }}<li><time class="mono">{{ .d }}</time><span>{{ .t }}</span></li>{{ end }}</ol>
+</section>
 {{ end }}

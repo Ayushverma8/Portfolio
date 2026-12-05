@@ -1,10 +1,17 @@
 {{ define "main" }}
 {{- $r := hugo.Data.rides -}}
-{{- $lab := site.GetPage "/homelab" -}}
-<section class="intro">
-  <h1>{{ .Title }}</h1>
-  <p class="tagline">{{ .Params.tagline }}</p>
-  <div class="prose lead">{{ .Content }}</div>
+{{- $years := sub now.Year 2016 -}}
+{{- $logan := 5959 -}}
+{{- $p := math.Min 100 (math.Round (mul 100 (div (float $r.climb) $logan))) -}}
+
+<section class="h2-hero">
+  <div class="h2-intro">
+    <h1>{{ .Title }}</h1>
+    <p class="tagline mono">{{ .Params.tagline }}</p>
+    <div class="prose">{{ .Content }}</div>
+    <p class="h2-cta mono"><a href="{{ "/homelab/" | relURL }}">./homelab</a> <a href="{{ "/rides/" | relURL }}">./rides</a> <a href="mailto:hi@ayush.ca">mail hi@ayush.ca</a></p>
+  </div>
+
 </section>
 
 <figure class="landscape" aria-hidden="true">
@@ -30,26 +37,39 @@
   </svg>
 </figure>
 
-<dl class="facts">
-  <dt>homelab</dt>
-  <dd data-live>
-    <a href="{{ "/homelab/" | relURL }}">{{ len $lab.Params.services }} services on one small PC</a>
-    <span class="sub"><span class="live-badge" data-live-badge>connecting…</span> <span class="vitals" data-vitals></span></span>
-  </dd>
+<section class="bento">
+  <a class="tile t-lab" href="{{ "/homelab/" | relURL }}" data-live>
+    <span class="tile-label mono">~/homelab</span>
+    <span class="live-badge mono waiting" data-live-badge>connecting…</span>
+    {{- $words := slice "zero" "one" "two" "three" "four" "five" "six" "seven" "eight" "nine" "ten" "eleven" "twelve" -}}
+    <h2>One small PC, {{ index $words (len .Params.services) }} services</h2>
+    <ul class="svc mono">{{ range .Params.services }}<li data-role="{{ . }}"><i></i>{{ . }}</li>{{ end }}</ul>
+    <p class="vitals mono" data-vitals>up <b>—</b> · cpu <b>—</b> · ram <b>—</b> · backup <b>—</b></p>
+    <div class="avail" data-avail><div class="avail-bars" data-spark>{{ range seq 48 }}<span class="empty"></span>{{ end }}</div><span class="mono" data-avail-text>24 h · —</span></div>
+    <span class="more mono">see the lab →</span>
+  </a>
 
-  <dt>rides</dt>
-  <dd>
-    <a href="{{ "/rides/" | relURL }}">{{ lang.FormatNumber 0 $r.km }} km</a> since {{ (time.AsTime $r.first).Format "January 2006" }}
-    <span class="sub">longest {{ $r.longest_km }} km · {{ lang.FormatNumber 0 $r.climb }} m climbed</span>
-  </dd>
+  <a class="tile t-rides" href="{{ "/rides/" | relURL }}">
+    <span class="tile-label mono">~/rides</span>
+    <h2><span data-count="{{ $r.km }}">{{ lang.FormatNumber 0 $r.km }}</span> km since {{ (time.AsTime $r.first).Format "2006" }}</h2>
+    {{- $max := 1.0 -}}{{- range $r.by_month }}{{ if gt (float .) $max }}{{ $max = float . }}{{ end }}{{ end -}}
+    <div class="spark" aria-label="Distance by month">
+      {{- range $i, $km := $r.by_month }}<span class="{{ if or (le $i 2) (ge $i 10) }}w{{ end }}" style="height: {{ math.Max 4 (math.Round (mul 100 (div (float $km) $max))) }}%"></span>{{ end -}}
+    </div>
+    <div class="spark-l mono"><span>jan</span><span>jul</span><span>dec</span></div>
+    <div class="goal-head mono"><span>Mount Logan</span><span>{{ $p }}%</span></div>
+    <div class="bar"><span style="width: {{ $p }}%"></span></div>
+  </a>
 
-  <dt>stack</dt>
-  <dd>{{ .Params.stack }}</dd>
 
-  <dt>online</dt>
-  <dd>Since 2016<span class="sub">hand-written HTML, then Hugo, then GitHub Pages, now this</span></dd>
+  <div class="tile t-stack">
+    <span class="tile-label mono">~/stack</span>
+    <ul class="chips mono">{{ range .Params.stack }}<li>{{ . }}</li>{{ end }}</ul>
+  </div>
 
-  <dt>contact</dt>
-  <dd><a href="mailto:hi@ayush.ca">hi@ayush.ca</a><span class="dot">·</span><a href="https://github.com/Ayushverma8">GitHub</a><span class="dot">·</span><a href="https://www.linkedin.com/in/ayushverma8/">LinkedIn</a></dd>
-</dl>
+  <div class="tile t-since">
+    <span class="tile-label mono">~/since</span>
+    <ol class="timeline">{{ range .Params.timeline }}<li><b class="mono">{{ .year }}</b><span>{{ .what }}</span></li>{{ end }}</ol>
+  </div>
+</section>
 {{ end }}
