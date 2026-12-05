@@ -11,12 +11,14 @@
     (function () {
       var t = localStorage.getItem("theme");
       if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      var m = new Date().getMonth() + 1;
+      document.documentElement.dataset.season = m >= 4 && m <= 10 ? "summer" : "winter";
     })();
   </script>
   {{ $css := resources.Get "css/main.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 </head>
-<body>
+<body{{ if .Params.wide }} class="wide"{{ end }}>
   {{ partial "header.html" . }}
   <main id="main">
     {{ block "main" . }}{{ end }}
