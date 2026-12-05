@@ -1,0 +1,5 @@
+{{- /* Usage: {{< rides "km" >}} prints a value from data/rides.json: numbers en-CA formatted, dates as "May 2025". */ -}}
+{{- $v := string (index hugo.Data.rides (.Get 0)) -}}
+{{- if findRE `^\d{4}-\d{2}-\d{2}$` $v }}{{ (time.AsTime $v).Format "January 2006" }}
+{{- else if findRE `^[0-9.]+$` $v }}{{ lang.FormatNumber 0 (float $v) }}
+{{- else }}{{ $v }}{{ end -}}

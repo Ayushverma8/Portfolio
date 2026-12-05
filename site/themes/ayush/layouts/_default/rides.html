@@ -1,0 +1,88 @@
+{{ define "main" }}
+{{- $r := hugo.Data.rides -}}
+{{- $logan := 5959 -}}{{- $tch := 7821 -}}
+{{- $months := slice "Jan" "Feb" "Mar" "Apr" "May" "Jun" "Jul" "Aug" "Sep" "Oct" "Nov" "Dec" -}}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+</header>
+
+<div class="prose">{{ .Content }}</div>
+
+<div class="stats" role="group" aria-label="Riding totals">
+  <div class="cmd">$ <b>rides</b> --since {{ (time.AsTime $r.first).Format "Jan 2006" }}</div>
+  <dl>
+    <dt>rides</dt><dd>{{ $r.rides }}</dd>
+    <dt>distance</dt><dd>{{ lang.FormatNumber 0 $r.km }} km</dd>
+    <dt>climbed</dt><dd>{{ lang.FormatNumber 0 $r.climb }} m</dd>
+    <dt>saddle</dt><dd>{{ $r.hours }} h <span class="muted">≈ {{ math.Round (div (float $r.hours) 24) }} full days</span></dd>
+    <dt>longest</dt><dd>{{ $r.longest_km }} km {{ if $r.centuries }}<span class="note">· century ride 🏅</span>{{ end }}</dd>
+    <dt>on foot</dt><dd>{{ lang.FormatNumber 0 $r.foot_km }} km <span class="muted">across {{ $r.foot_count }} walks and runs</span></dd>
+  </dl>
+</div>
+
+<h2>Measured in Canada</h2>
+{{- $p1 := math.Min 100 (math.Round (mul 100 (div (float $r.km) $tch))) -}}
+{{- $p2 := math.Min 100 (math.Round (mul 100 (div (float $r.climb) $logan))) -}}
+<div class="goal">
+  <div class="goal-head"><span>Trans-Canada Highway, coast to coast</span><span class="mono">{{ $p1 }}% · {{ lang.FormatNumber 0 $r.km }} / {{ lang.FormatNumber 0 $tch }} km</span></div>
+  <div class="bar" role="img" aria-label="{{ $p1 }} percent"><span style="width: {{ $p1 }}%"></span></div>
+</div>
+<div class="goal">
+  <div class="goal-head"><span>Mount Logan, Canada's highest peak</span><span class="mono">{{ $p2 }}% · {{ lang.FormatNumber 0 $r.climb }} / {{ lang.FormatNumber 0 $logan }} m</span></div>
+  <div class="bar" role="img" aria-label="{{ $p2 }} percent"><span style="width: {{ $p2 }}%"></span></div>
+</div>
+
+<h2>Every ride, every day</h2>
+{{- $days := $r.days -}}
+{{- range $r.by_year }}
+  {{- $y := int .year -}}
+  {{- $jan1 := time.AsTime (printf "%d-01-01" $y) -}}
+  {{- $start := $jan1.AddDate 0 0 (sub 0 (int $jan1.Weekday)) -}}
+  <h3 class="mono year-title">{{ $y }} <span class="muted">· {{ lang.FormatNumber 0 .km }} km</span></h3>
+  <div class="cal">
+    <svg viewBox="0 0 660 104" role="img" aria-label="Riding days in {{ $y }}">
+      {{- range $i, $m := $months }}
+        {{- $first := time.AsTime (printf "%d-%02d-01" $y (add $i 1)) -}}
+        {{- $col := div ($first.Sub $start).Hours 168 | int -}}
+        <text x="{{ add 24 (mul $col 12) }}" y="10">{{ $m }}</text>
+      {{- end }}
+      <text x="0" y="40">Mon</text><text x="0" y="64">Wed</text><text x="0" y="88">Fri</text>
+      {{- range seq 0 377 }}
+        {{- $d := $start.AddDate 0 0 . -}}
+        {{- if eq $d.Year $y -}}
+          {{- $key := $d.Format "2006-01-02" -}}
+          {{- $km := index $days $key | default 0 -}}
+          {{- $lvl := cond (eq $km 0) "" (cond (lt $km 20) "l1" (cond (lt $km 40) "l2" (cond (lt $km 60) "l3" "l4"))) -}}
+          <rect class="d {{ $lvl }}" x="{{ add 24 (mul (div . 7) 12) }}" y="{{ add 16 (mul (mod . 7) 12) }}" width="10" height="10" rx="2">{{ if $km }}<title>{{ $d.Format "Jan 2" }}: {{ $km }} km</title>{{ end }}</rect>
+        {{- end -}}
+      {{- end }}
+    </svg>
+  </div>
+{{- end }}
+<div class="legend">less <i class="l0" style="background:var(--bg-soft);border:1px solid var(--border)"></i><i style="background:var(--accent);opacity:.3"></i><i style="background:var(--accent);opacity:.55"></i><i style="background:var(--accent);opacity:.8"></i><i style="background:var(--accent-2)"></i> 60 km+</div>
+
+<h2>The season</h2>
+<p class="muted">Kilometres by month, all years together. Snow decides the rest.</p>
+{{- $max := 1.0 -}}{{- range $r.by_month }}{{ if gt (float .) $max }}{{ $max = float . }}{{ end }}{{ end -}}
+<div class="season-chart" role="img" aria-label="Distance by month">
+  {{- range $i, $km := $r.by_month }}
+    {{- $winter := or (le $i 2) (ge $i 10) -}}
+    <div class="col{{ if $winter }} winter{{ end }}{{ if eq (float $km) $max }} peak{{ end }}">
+      <span class="v">{{ if $km }}{{ $km }}{{ else }}❄{{ end }}</span>
+      <span class="fill" style="height: {{ math.Round (mul 100 (div (float $km) $max)) }}%"></span>
+    </div>
+  {{- end }}
+</div>
+<div class="season-labels">{{ range $months }}<span>{{ substr . 0 1 }}</span>{{ end }}</div>
+
+<h2>Year over year</h2>
+{{- $ymax := 1.0 -}}{{- range $r.by_year }}{{ if gt (float .km) $ymax }}{{ $ymax = float .km }}{{ end }}{{ end -}}
+{{- range $r.by_year }}
+<div class="goal">
+  <div class="goal-head"><span class="mono">{{ .year }}</span><span class="mono">{{ lang.FormatNumber 0 .km }} km</span></div>
+  <div class="bar"><span style="width: {{ math.Round (mul 100 (div (float .km) $ymax)) }}%"></span></div>
+</div>
+{{- end }}
+
+<p class="muted meta">Data from Strava, last ride {{ (time.AsTime $r.last).Format "January 2006" }}. Only dates and distances are published. No routes, maps or locations.</p>
+{{ end }}

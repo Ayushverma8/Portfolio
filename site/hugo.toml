@@ -17,6 +17,10 @@ enableRobotsTXT = true
     url = "/homelab/"
     weight = 20
   [[menus.main]]
+    name = "rides"
+    url = "/rides/"
+    weight = 25
+  [[menus.main]]
     name = "resume"
     url = "/resume/"
     weight = 30
