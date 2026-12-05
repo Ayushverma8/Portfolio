@@ -1,5 +1,0 @@
-{{- $label := .Get "label" -}}
-<div class="callout">
-  {{- with $label }}<span class="callout-label mono">{{ . }}</span>{{ end }}
-  <div class="callout-body">{{ .Inner | .Page.RenderString (dict "display" "block") }}</div>
-</div>
