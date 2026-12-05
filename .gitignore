@@ -1,0 +1,7 @@
+# Hugo build output
+site/public/
+site/resources/
+.hugo_build.lock
+
+# OS junk
+.DS_Store

@@ -1,0 +1,9 @@
+baseURL = "https://ayush.ca/"
+languageCode = "en-ca"
+title = "Ayush Verma"
+theme = "ayush"
+enableRobotsTXT = true
+
+[params]
+  description = "Ayush Verma: homelab, infrastructure, and notes."
+  repo = "https://github.com/Ayushverma8/Portfolio"
