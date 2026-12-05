@@ -4,6 +4,9 @@ title = "Ayush Verma"
 theme = "ayush"
 enableRobotsTXT = true
 
+[markup.highlight]
+  noClasses = false
+
 [menus]
   [[menus.main]]
     name = "blog"

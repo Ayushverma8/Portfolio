@@ -1,8 +1,13 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <a class="prompt" href="{{ "/" | relURL }}" aria-label="{{ site.Title }}, home">
-    <span class="p-user">ayush</span><span class="p-at">@</span><span class="p-host">ayush.ca</span><span class="p-sep">:</span><span class="p-path">~{{ if not .IsHome }}/{{ .Section | default (path.Base .RelPermalink) }}{{ end }}</span><span class="p-dollar">$</span><span class="cursor" aria-hidden="true"></span>
-  </a>
+  <div class="header-top">
+    <a class="prompt" href="{{ "/" | relURL }}" aria-label="{{ site.Title }}, home">
+      <span class="p-user">ayush</span><span class="p-at">@</span><span class="p-host">ayush.ca</span><span class="p-sep">:</span><span class="p-path">~{{ if not .IsHome }}/{{ .Section | default (path.Base .RelPermalink) }}{{ end }}</span><span class="p-dollar">$</span><span class="cursor" aria-hidden="true"></span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <span class="icon-sun" aria-hidden="true">☀</span><span class="icon-moon" aria-hidden="true">☾</span>
+    </button>
+  </div>
   <nav aria-label="Main">
     <ul>
       {{ $current := . }}
@@ -10,8 +15,5 @@
         <li><a href="{{ .URL | relURL }}"{{ if or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
       {{ end }}
     </ul>
-    <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
-      <span class="icon-sun" aria-hidden="true">☀</span><span class="icon-moon" aria-hidden="true">☾</span>
-    </button>
   </nav>
 </header>

@@ -74,11 +74,10 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* Header */
 .site-header {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  gap: 0.75rem 1.5rem;
-  padding: 1.5rem 0 1.25rem;
+  padding: 1.5rem 0 1rem;
   border-bottom: 1px dashed var(--border);
 }
+.header-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.6rem; }
 
 .prompt {
   font-family: var(--mono); font-size: 0.95rem; font-weight: 600;
@@ -97,7 +96,6 @@ a:hover { text-decoration-thickness: 2px; }
 @keyframes blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
 
-nav { display: flex; align-items: center; gap: 0.25rem 1rem; flex-wrap: wrap; }
 nav ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; list-style: none; margin: 0; padding: 0; }
 nav a {
   font-family: var(--mono); font-size: 0.9rem;
@@ -114,10 +112,6 @@ nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: 
   padding: 0.3rem 0.45rem;
 }
 .theme-toggle:hover { color: var(--fg); border-color: var(--muted); }
-@media (max-width: 34rem) {
-  .site-header { position: relative; padding-right: 2.75rem; }
-  .theme-toggle { position: absolute; top: 1.3rem; right: 0; }
-}
 .icon-moon { display: none; }
 :root[data-theme="dark"] .icon-sun { display: none; }
 :root[data-theme="dark"] .icon-moon { display: inline; }
@@ -149,7 +143,8 @@ h3 { font-size: 1.1rem; margin: 1.75rem 0 0.5rem; }
   background: var(--bg-soft); border: 1px solid var(--border);
   padding: 0.1em 0.35em; border-radius: 4px;
 }
-.prose pre {
+.prose pre, .prose .highlight pre {
+  color: var(--fg) !important; background: var(--bg-soft) !important;
   font-family: var(--mono); font-size: 0.88rem; line-height: 1.5;
   background: var(--bg-soft); border: 1px solid var(--border);
   padding: 0.9rem 1rem; border-radius: 8px; overflow-x: auto;
@@ -173,6 +168,45 @@ h3 { font-size: 1.1rem; margin: 1.75rem 0 0.5rem; }
 @media (max-width: 30rem) {
   .post-list li { grid-template-columns: 1fr; gap: 0; }
 }
+
+/* Callouts (homepage link boxes) */
+.callout {
+  position: relative;
+  margin: 0 0 0.9rem;
+  padding: 0.85rem 1rem 0.85rem 1.1rem;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+}
+.callout-label {
+  display: block; font-size: 0.78rem; font-weight: 600;
+  color: var(--accent-2); margin-bottom: 0.2rem;
+}
+.callout-body > :last-child { margin-bottom: 0; }
+
+/* Post cards */
+.card {
+  padding: 1rem 1.1rem; margin: 0 0 0.9rem;
+  border: 1px solid var(--border); border-radius: 8px;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.card:hover { border-color: var(--accent); }
+@media (prefers-reduced-motion: no-preference) { .card:hover { transform: translateY(-1px); } }
+.card-title { font-size: 1.1rem; margin: 0 0 0.35rem; }
+.card-title a { color: var(--fg); text-decoration: none; }
+.card-title a:hover { color: var(--link); }
+.card-summary { margin: 0 0 0.5rem; color: var(--muted); font-size: 0.95rem; }
+.meta { font-size: 0.8rem; }
+.tag { color: var(--accent); text-decoration: none; }
+.tag:hover { text-decoration: underline; }
+
+.block-title { display: flex; align-items: baseline; gap: 0.35rem; }
+.more { margin-left: auto; font-size: 0.8rem; font-weight: 400; text-decoration: none; }
+
+/* Year groups and tag cloud */
+.year-title { font-size: 0.95rem; color: var(--accent-2); margin: 2rem 0 0.25rem; }
+.tag-cloud { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
 
 /* Footer */
 .site-footer {

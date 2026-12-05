@@ -1,0 +1,12 @@
+{{ define "main" }}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+</header>
+<ul class="tag-cloud">
+  {{ range .Data.Terms.ByCount }}
+  <li><a class="tag mono" href="{{ .Page.RelPermalink }}">#{{ .Page.Data.Term }}</a> <span class="muted mono">{{ .Count }}</span></li>
+  {{ else }}
+  <li class="muted">No tags yet.</li>
+  {{ end }}
+</ul>
+{{ end }}

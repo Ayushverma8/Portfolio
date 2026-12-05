@@ -1,10 +1,13 @@
 {{ define "main" }}
 <header class="page-header">
-  <h1>{{ .Title }}</h1>
+  <h1>{{ if eq .Kind "term" }}#{{ .Data.Term }}{{ else }}{{ .Title }}{{ end }}</h1>
   {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
 </header>
-{{ with .Pages }}
-  {{ partial "post-list.html" . }}
+{{ range .Pages.GroupByDate "2006" }}
+  <section class="year">
+    <h2 class="year-title mono">{{ .Key }}</h2>
+    {{ partial "post-list.html" .Pages }}
+  </section>
 {{ else }}
   <p class="muted">Nothing here yet.</p>
 {{ end }}
