@@ -2,7 +2,6 @@
 title: "Homelab"
 description: "One small PC under a desk: what runs on it, how it stays up, and its live status."
 layout: "homelab"
-wide: true
 services:
   - { role: "dns",       tech: "AdGuard Home", why: "Local names and fewer trackers for the whole house." }
   - { role: "proxy",     tech: "Caddy",        why: "HTTPS everywhere, with certs from my own private CA." }
