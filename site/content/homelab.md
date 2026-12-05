@@ -1,61 +1,85 @@
 ---
 title: "Homelab"
-description: "One small PC under a desk: what runs on it, how it stays up, and its live status."
+description: "Design notes for a single-node Proxmox homelab: capacity, network and trust boundaries, backups with a tested restore, monitoring, and what's next."
 layout: "homelab"
 wide: true
-services:
-  - { role: "dns",       tech: "AdGuard Home", why: "Local names and fewer trackers for the whole house." }
-  - { role: "proxy",     tech: "Caddy",        why: "HTTPS everywhere, with certs from my own private CA." }
-  - { role: "vpn",       tech: "Tailscale",    why: "Reach home from anywhere with zero open ports." }
-  - { role: "dashboard", tech: "Homepage",     why: "One page for everything, because I forget what I run." }
-  - { role: "media",     tech: "Jellyfin",     why: "Self-hosted media that plays on the TV." }
-  - { role: "files",     tech: "SMB share",    why: "One place for files, reachable from every device." }
-  - { role: "notify",    tech: "ntfy",         why: "Any script can ping my phone." }
-  - { role: "dev-vm",    tech: "Docker · k3s", why: "Throwaway sandboxes for whatever I'm learning." }
-also: "Also on the box: Kavita for books, and Terraform to provision VMs on Proxmox."
-care:
-  - { t: "Snapshots first",   d: "Every risky change starts with a Proxmox snapshot, so rollback takes seconds." }
-  - { t: "Nightly backups",   d: "Proxmox backs up every guest each night, and a copy goes off-site." }
-  - { t: "Alerts to my phone", d: "A checker runs every 5 minutes and messages me when something breaks, and again when it recovers." }
-  - { t: "Status on this page", d: "The same checker pushes a small, anonymised summary here. Nothing on the internet can reach in." }
-hardware: "Dell OptiPlex 7070 · Proxmox VE · 1 VM, 7 containers"
-projects:
-  - name: "morning"
-    title: "A morning briefing, written by my lab"
-    body: "At 6:00 my phone gets weather, calm headlines, a quote and a memory from my rides. A daily one-liner about my riding is written by an AI model, and rejected automatically if it contains a single number that isn't in the real stats."
-    tags: ["python", "systemd", "ntfy", "llm"]
-  - name: "bot"
-    title: "An ops bot in my pocket"
-    body: "A Telegram bot for /status, /backup, reminders, and saving any note, photo or file I send it. It polls instead of listening, so no port is open, and it has no shell."
-    tags: ["telegram", "proxmox api", "sqlite"]
-  - name: "alerts"
-    title: "Alerts that don't cry wolf"
-    body: "A checker runs every 5 minutes. A problem has to show up twice before it pings me, and I hear again when it's fixed. Sundays bring a weekly report, including how much the DNS blocked."
-    tags: ["monitoring", "systemd timers"]
-  - name: "backups"
-    title: "Encrypted off-site backups"
-    body: "Every guest is backed up nightly, then encrypted on the box before a copy leaves the house. The cloud only ever sees scrambled file names and contents."
-    tags: ["proxmox", "encryption", "3-2-1"]
-  - name: "sandbox"
-    title: "A cage for suspicious apps"
-    body: "A throwaway VM on a network bridge with no physical port, where every outbound connection is decided by the host. Built to take apart a scam Android app safely."
-    tags: ["security", "networking", "reverse engineering"]
-  - name: "ca"
-    title: "My own certificate authority"
-    body: "Every service at home gets real HTTPS from a private root CA that my devices trust, so there are no browser warnings and no public DNS."
-    tags: ["pki", "caddy", "tls"]
-log:
-  - { d: "Dec 2026", t: "Wired the lab's health checks to a live status panel on this website." }
-  - { d: "29 Nov",   t: "Added Jellyfin for media; tuned TV streaming speed." }
-  - { d: "28 Nov",   t: "Tore down the APK sandbox after the investigation." }
-  - { d: "22 Nov",   t: "Cleaned up the dev VM: fewer things running, less to patch." }
-  - { d: "10 Nov",   t: "Tested 852 free TV streams from home: 623 played, the rest were cut." }
-  - { d: "Oct 2026", t: "Started the lab notes. If it isn't written down, it doesn't exist." }
-rules:
-  - { t: "Nothing exposed", d: "No ports open to the internet. Remote access goes through Tailscale." }
-  - { t: "One job per container", d: "Small blast radius, easy to rebuild." }
-  - { t: "Rebuild, don't remember", d: "If it isn't in code or my notes, it doesn't exist." }
-  - { t: "Break it at home first", d: "The lab is where mistakes are cheap." }
+summary: "A single-node Proxmox cluster I run like production: least privilege, no inbound exposure, encrypted off-site backups with a tested restore, and monitoring that pages my phone."
+spec:
+  - { k: "host",    v: "Dell OptiPlex 7070" }
+  - { k: "cpu",     v: "Intel i7-9700T · 8 cores" }
+  - { k: "memory",  v: "32 GB" }
+  - { k: "storage", v: "256 GB NVMe + 1 TB USB (data)" }
+  - { k: "network", v: "1 GbE wired" }
+  - { k: "stack",   v: "Proxmox VE 9 · Debian 13" }
+guests:
+  - { role: "dns",       sw: "AdGuard Home",              kind: "LXC", cpu: "1", ram: "512 MB", disk: "4 GB" }
+  - { role: "proxy",     sw: "Caddy + internal CA",       kind: "LXC", cpu: "1", ram: "256 MB", disk: "4 GB" }
+  - { role: "vpn",       sw: "Tailscale subnet router",   kind: "LXC", cpu: "1", ram: "256 MB", disk: "4 GB" }
+  - { role: "dashboard", sw: "Homepage (Docker)",         kind: "LXC", cpu: "1", ram: "1.5 GB", disk: "8 GB" }
+  - { role: "notify",    sw: "ntfy + ops bot (Docker)",   kind: "LXC", cpu: "",  ram: "",       disk: "",     shared: "shares the dashboard container" }
+  - { role: "media",     sw: "Jellyfin",                  kind: "LXC", cpu: "",  ram: "",       disk: "" }
+  - { role: "files",     sw: "Samba · Time Machine target", kind: "LXC", cpu: "", ram: "",      disk: "" }
+  - { role: "dev-vm",    sw: "Debian · Docker Compose",   kind: "VM",  cpu: "6", ram: "16 GB",  disk: "64 GB" }
 ---
 
-One small-form-factor PC under a desk running [Proxmox VE](https://www.proxmox.com/). It's where I learn by breaking things only I depend on, before I touch anything other people depend on.
+## Design decisions
+
+### Containers by default, a VM only when it earns it
+Every service runs in its own **unprivileged LXC container**, sized to what it actually uses (256 MB to 1.5 GB). The one VM is the dev box, which needs its own kernel for Docker and experiments.
+
+> **Trade-off:** containers share the host kernel, so isolation is weaker than with VMs. That's acceptable for trusted, single-tenant services. Anything untrusted gets a VM; see the sandbox below.
+
+### No inbound exposure
+Nothing is port-forwarded on the router. Remote access goes through a **Tailscale subnet router**, so the tailnet sees the home network without any open ports. The Proxmox firewall limits SSH and the web UI to a single admin machine, SSH is key-only, and the reverse proxy answers only the home network and tailnet (everything else gets `403`).
+
+> **Trade-off:** when the lab is down, devices that use it for DNS over Tailscale lose name resolution. It's documented, with a one-tap fallback.
+
+### Private PKI instead of public certificates
+Internal services get real HTTPS from a **private ECC root CA** run by Caddy (valid to 2036). The root is trusted on my devices, and the CA key never leaves the proxy container. Internal names never appear in public DNS or certificate transparency logs.
+
+> **Trade-off:** every new device needs the root certificate installed once.
+
+### Split-horizon DNS with encrypted upstreams
+AdGuard Home resolves internal names through DNS rewrites, forwards everything else over **DNS-over-HTTPS** (Quad9 and Cloudflare) with **DNSSEC**, and filters about 400k blocklist rules. It's also the tailnet's DNS, so the same filtering follows my phone off Wi-Fi.
+
+### Single node on purpose
+HA, corosync and NFS are switched off. Swappiness is set to 10, logs are capped, Debian security patches apply daily, and Proxmox upgrades are manual.
+
+> **Trade-off:** one box is one failure domain. I mitigate it with backups I've actually restored, rather than pretending to have redundancy.
+
+## Backup and recovery
+
+| | |
+|---|---|
+| schedule | nightly at 02:00, every guest (vzdump) |
+| local retention | last 3 per guest |
+| off-site | encrypted copy to Azure Blob (Canada Central) after every job |
+| encryption | rclone crypt on the host: contents **and** file names. The cloud never sees plaintext |
+| protection | 7-day soft delete against overwrite or deletion |
+| host config | Proxmox, network, SSH and backup settings are copied with the guests |
+| cost | about 7 GB, roughly $0.15 / month |
+| **RPO** | **24 h** |
+| restore test | 29 Oct 2026: pulled a guest from Azure, restored it as a temporary container, verified it served |
+
+There are two runbooks: *host still works* (pull one archive and restore it) and *host is gone* (rebuild Proxmox, recreate the crypt remote, restore host config, then guests).
+
+## Monitoring and alerting
+
+- **Checks every 5 minutes** (systemd timers): guest state and the result and age of the last backup task through the Proxmox API, disk usage against a 90% threshold, TCP probes for each service, failed systemd units, and the off-site job's result.
+- **Alerting without noise:** a failure has to appear on **two consecutive runs** before it pages me on Telegram, and I get a recovery message when it clears. A Sunday report summarises the week.
+- **Ops bot:** a Telegram bot handles `/status`, `/backup` and a few fixed commands. It long-polls, so there's no inbound port, and it has no shell.
+- **A dead-man's switch:** the checker can't report the host itself being off. The live status on this page covers that gap: the lab pushes an allowlisted summary here, and if the pushes stop, the panel turns amber.
+
+## Infrastructure as code
+
+VMs are provisioned with **Terraform** (Proxmox provider) as linked clones of a cloud-init Ubuntu 24.04 template. The containers are still built by hand from written runbooks, and moving them into code is the next step.
+
+## Isolation for untrusted code
+
+To take apart a scam Android app, I built a **throwaway VM on a dedicated bridge with no physical uplink**. The host decides every outbound connection, so the sample could be observed without touching the home network. When I was done, the VM, its snapshots and the bridge were destroyed.
+
+## Known limitations
+
+- Single host, single disk and a consumer ISP router: no hardware redundancy.
+- The USB data drive is outside the backup set. Only the containers that serve it are backed up.
+- Terraform covers VMs, not the containers yet.

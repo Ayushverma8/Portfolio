@@ -2,67 +2,50 @@
 <header class="page-hero">
   <span class="tile-label mono">~/homelab</span>
   <h1>{{ .Title }}</h1>
-  <div class="prose lead">{{ .Content }}</div>
-  <p class="hw mono">{{ .Params.hardware }}</p>
+  <p class="lead">{{ .Params.summary }}</p>
 </header>
 
-<section class="tile lab-panel" data-live aria-label="Live status">
-  <div class="panel-head">
-    <h2>Live status</h2>
-    <span class="live-badge mono waiting" data-live-badge>connecting…</span>
-  </div>
-  <div class="vstats">
-    <div class="vstat"><span class="mono">uptime</span><b data-v="uptime">—</b></div>
-    <div class="vstat"><span class="mono">cpu</span><b data-v="cpu">—</b></div>
-    <div class="vstat"><span class="mono">ram</span><b data-v="ram">—</b></div>
-    <div class="vstat"><span class="mono">backup</span><b data-v="backup">—</b></div>
-  </div>
-  <div class="avail" data-avail><div class="avail-bars" data-spark>{{ range seq 48 }}<span class="empty"></span>{{ end }}</div><span class="mono" data-avail-text>24 h · —</span></div>
-  <ul class="svc-cards">
-    {{- range .Params.services }}
-    <li data-role="{{ .role }}">
-      <div class="svc-top"><i></i><span class="mono">{{ .role }}</span><span class="svc-tech mono">{{ .tech }}</span></div>
-      <p>{{ .why }}</p>
-    </li>
-    {{- end }}
-  </ul>
-  <p class="muted small">{{ .Params.also }}</p>
-</section>
-
-<section class="block-sec">
-  <h2 class="sec-title"><span class="mono muted">$ ls</span> ~/homelab/projects</h2>
-  <div class="proj-grid">
-    {{- range .Params.projects }}
-    <article class="tile proj">
-      <span class="tile-label mono">~/{{ .name }}</span>
-      <h3>{{ .title }}</h3>
-      <p>{{ .body }}</p>
-      <ul class="chips mono">{{ range .tags }}<li>{{ . }}</li>{{ end }}</ul>
-    </article>
-    {{- end }}
-  </div>
-</section>
-
-<div class="two-col">
-  <section class="tile">
-    <span class="tile-label mono">~/homelab/diagram</span>
-    {{ partial "homelab-diagram.html" . }}
+<div class="lab-top">
+  <section class="tile spec">
+    <h2 class="mini mono">hardware</h2>
+    <dl>{{ range .Params.spec }}<dt class="mono">{{ .k }}</dt><dd>{{ .v }}</dd>{{ end }}</dl>
   </section>
-  <section class="tile">
-    <span class="tile-label mono">~/homelab/uptime</span>
-    <h2>How it stays up</h2>
-    <ol class="steps">{{ range .Params.care }}<li><b>{{ .t }}</b><span>{{ .d }}</span></li>{{ end }}</ol>
+
+  <section class="tile lab-panel" data-live aria-label="Live status">
+    <div class="panel-head">
+      <h2 class="mini mono">live status</h2>
+      <span class="live-badge mono waiting" data-live-badge>connecting…</span>
+    </div>
+    <div class="vstats">
+      <div class="vstat"><span class="mono">uptime</span><b data-v="uptime">—</b></div>
+      <div class="vstat"><span class="mono">cpu</span><b data-v="cpu">—</b></div>
+      <div class="vstat"><span class="mono">ram</span><b data-v="ram">—</b></div>
+      <div class="vstat"><span class="mono">backup</span><b data-v="backup">—</b></div>
+    </div>
+    <div class="avail" data-avail><div class="avail-bars" data-spark>{{ range seq 48 }}<span class="empty"></span>{{ end }}</div><span class="mono" data-avail-text>24 h · —</span></div>
   </section>
 </div>
 
 <section class="tile">
-  <span class="tile-label mono">~/homelab/rules</span>
-  <ul class="rules rules-row">{{ range .Params.rules }}<li><b>{{ .t }}</b><span>{{ .d }}</span></li>{{ end }}</ul>
+  <h2 class="mini mono">guests</h2>
+  <div class="table-wrap">
+  <table class="guests">
+    <thead><tr><th></th><th>role</th><th>software</th><th>type</th><th>vCPU</th><th>RAM</th><th>disk</th></tr></thead>
+    <tbody>
+    {{- range .Params.guests }}
+      <tr data-role="{{ .role }}"><td><i></i></td><td class="mono">{{ .role }}</td><td>{{ .sw }}</td><td class="mono">{{ .kind }}</td>
+      {{- with .shared }}<td colspan="3" class="muted">{{ . }}</td>{{ else }}<td class="mono">{{ .cpu | default "·" }}</td><td class="mono">{{ .ram | default "·" }}</td><td class="mono">{{ .disk | default "·" }}</td>{{ end }}</tr>
+    {{- end }}
+    </tbody>
+  </table>
+  </div>
+  <p class="muted small">Dots are live once the lab is reporting. Also on the box: a book server and a small drawing app for the TV.</p>
 </section>
 
 <section class="tile">
-  <span class="tile-label mono">~/homelab/changelog</span>
-  <h2>Lab log</h2>
-  <ol class="lablog">{{ range .Params.log }}<li><time class="mono">{{ .d }}</time><span>{{ .t }}</span></li>{{ end }}</ol>
+  <h2 class="mini mono">architecture</h2>
+  {{ partial "homelab-diagram.html" . }}
 </section>
+
+<article class="doc prose">{{ .Content }}</article>
 {{ end }}
