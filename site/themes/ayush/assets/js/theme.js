@@ -21,3 +21,13 @@
 
   sync();
 })();
+
+// Riding season follows the visitor's calendar, not the last build date.
+(function () {
+  var el = document.querySelector("[data-season]");
+  if (!el) return;
+  var m = new Date().getMonth() + 1;
+  el.textContent = m >= 4 && m <= 10
+    ? "riding season: open 🚲"
+    : "riding season: closed · homelab season ❄️";
+})();

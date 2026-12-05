@@ -1,14 +1,14 @@
 /* ayush theme: terminal-flavoured, no frameworks */
 
 :root {
-  --bg: #fbfaf7;
-  --bg-soft: #f1efe9;
-  --fg: #1c1b19;
-  --muted: #6b6860;
-  --border: #e2dfd7;
-  --accent: #1a7f37;
-  --accent-2: #8250df;
-  --link: #0b63c4;
+  --bg: #f7f5ef;        /* birch */
+  --bg-soft: #eeeae0;
+  --fg: #1c2420;
+  --muted: #5f6b64;
+  --border: #ddd6c7;
+  --accent: #2d6a4f;    /* pine */
+  --accent-2: #b8352a;  /* maple */
+  --link: #1d5f8a;      /* lake */
   --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   --measure: 44rem;
@@ -17,33 +17,33 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0e1116;
-    --bg-soft: #161b22;
-    --fg: #e6edf3;
-    --muted: #8b949e;
-    --border: #262c36;
-    --accent: #3fb950;
-    --accent-2: #bc8cff;
-    --link: #58a6ff;
+    --bg: #0e1411;        /* night forest */
+    --bg-soft: #151f1a;
+    --fg: #e3ebe5;
+    --muted: #8d9f95;
+    --border: #24322a;
+    --accent: #5fbf8f;
+    --accent-2: #ec6a5c;
+    --link: #74b6e3;
     color-scheme: dark;
   }
 }
 
 :root[data-theme="dark"] {
-  --bg: #0e1116;
-  --bg-soft: #161b22;
-  --fg: #e6edf3;
-  --muted: #8b949e;
-  --border: #262c36;
-  --accent: #3fb950;
-  --accent-2: #bc8cff;
-  --link: #58a6ff;
+  --bg: #0e1411;        /* night forest */
+  --bg-soft: #151f1a;
+  --fg: #e3ebe5;
+  --muted: #8d9f95;
+  --border: #24322a;
+  --accent: #5fbf8f;
+  --accent-2: #ec6a5c;
+  --link: #74b6e3;
   color-scheme: dark;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
 
 body {
   margin: 0 auto;
@@ -74,8 +74,16 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* Header */
 .site-header {
+  position: relative; isolation: isolate;
   padding: 1.5rem 0 1rem;
   border-bottom: 1px dashed var(--border);
+}
+/* faint topographic contours behind the header */
+.site-header::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  inset: 0 -40vw; background: var(--accent); opacity: 0.08;
+  -webkit-mask: url("/img/contours.svg") center / 900px auto repeat-x;
+          mask: url("/img/contours.svg") center / 900px auto repeat-x;
 }
 .header-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.6rem; }
 
@@ -157,7 +165,6 @@ h3 { font-size: 1.1rem; margin: 1.75rem 0 0.5rem; }
 .prose img, .prose svg { max-width: 100%; height: auto; }
 .prose table { border-collapse: collapse; width: 100%; margin-bottom: 1rem; font-size: 0.95rem; }
 .prose th, .prose td { border-bottom: 1px solid var(--border); padding: 0.4rem 0.5rem; text-align: left; }
-.prose hr { border: 0; border-top: 1px dashed var(--border); margin: 2rem 0; }
 
 /* Lists of posts */
 .post-list { list-style: none; padding: 0; margin: 0; }
@@ -210,10 +217,18 @@ h3 { font-size: 1.1rem; margin: 1.75rem 0 0.5rem; }
 
 /* Footer */
 .site-footer {
-  border-top: 1px dashed var(--border);
   padding: 1.25rem 0 2rem; font-size: 0.875rem; color: var(--muted);
 }
-.site-footer p { margin: 0; }
+/* a ridge line instead of a plain rule */
+.site-footer::before, .prose hr {
+  content: ""; display: block; height: 28px; border: 0; margin: 0 0 1rem;
+  background: var(--muted); opacity: 0.45;
+  -webkit-mask: url("/img/ridge.svg") center / 100% 100% no-repeat;
+          mask: url("/img/ridge.svg") center / 100% 100% no-repeat;
+}
+.prose hr { margin: 2rem 0; }
+.season { white-space: nowrap; }
+.site-footer p { margin: 0 0 0.3rem; }
 .site-footer a { color: var(--muted); }
 .site-footer a:hover { color: var(--fg); }
 .dot { margin: 0 0.4rem; }
@@ -222,3 +237,41 @@ h3 { font-size: 1.1rem; margin: 1.75rem 0 0.5rem; }
 .diagram { margin: 1.5rem 0; }
 .diagram svg { display: block; width: 100%; height: auto; }
 .diagram figcaption { font-size: 0.8rem; margin-top: 0.4rem; }
+
+/* Rides */
+.stats {
+  font-family: var(--mono); font-size: 0.9rem; line-height: 1.7;
+  background: var(--bg-soft); border: 1px solid var(--border); border-radius: 8px;
+  padding: 0.9rem 1.1rem; margin: 1rem 0 1.5rem; overflow-x: auto;
+}
+.stats .cmd { color: var(--muted); }
+.stats .cmd b { color: var(--accent); font-weight: 600; }
+.stats dl { display: grid; grid-template-columns: max-content 1fr; gap: 0 1.25rem; margin: 0.4rem 0 0; }
+.stats dt { color: var(--muted); }
+.stats dd { margin: 0; }
+.stats .note { color: var(--accent-2); }
+
+.goal { margin: 0 0 1rem; }
+.goal-head { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.95rem; }
+.goal-head .mono { color: var(--muted); }
+.bar { height: 10px; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 99px; overflow: hidden; margin-top: 0.3rem; }
+.bar > span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 99px; }
+
+.cal { margin: 0.5rem 0 1.5rem; overflow-x: auto; }
+.cal svg { display: block; width: 100%; min-width: 560px; height: auto; }
+.cal .d { fill: var(--bg-soft); stroke: var(--border); stroke-width: 0.5; }
+.cal .l1 { fill: var(--accent); opacity: 0.3; }
+.cal .l2 { fill: var(--accent); opacity: 0.55; }
+.cal .l3 { fill: var(--accent); opacity: 0.8; }
+.cal .l4 { fill: var(--accent-2); }
+.cal text { fill: var(--muted); font: 9px var(--mono); }
+.legend { display: flex; align-items: center; gap: 0.3rem; font-size: 0.75rem; color: var(--muted); justify-content: flex-end; }
+.legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+
+.season-chart { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0.35rem; align-items: end; height: 150px; margin: 1rem 0 0.3rem; }
+.season-chart .col { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; text-align: center; }
+.season-chart .fill { background: var(--accent); border-radius: 4px 4px 0 0; min-height: 2px; opacity: 0.85; }
+.season-chart .peak .fill { background: var(--accent-2); }
+.season-chart .winter .fill { background: var(--border); }
+.season-chart .v { font: 0.65rem var(--mono); color: var(--muted); margin-bottom: 0.2rem; }
+.season-labels { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0.35rem; text-align: center; font: 0.7rem var(--mono); color: var(--muted); }
