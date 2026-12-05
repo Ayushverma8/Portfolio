@@ -5,47 +5,22 @@
   <p class="lead">{{ .Params.summary }}</p>
 </header>
 
-<div class="lab-top">
-  <section class="tile spec">
-    <h2 class="mini mono">hardware</h2>
-    <dl>{{ range .Params.spec }}<dt class="mono">{{ .k }}</dt><dd>{{ .v }}</dd>{{ end }}</dl>
-  </section>
-
-  <section class="tile lab-panel" data-live aria-label="Live status">
-    <div class="panel-head">
-      <h2 class="mini mono">live status</h2>
-      <span class="live-badge mono waiting" data-live-badge>connecting…</span>
-    </div>
-    <div class="vstats">
-      <div class="vstat"><span class="mono">uptime</span><b data-v="uptime">—</b></div>
-      <div class="vstat"><span class="mono">cpu</span><b data-v="cpu">—</b></div>
-      <div class="vstat"><span class="mono">ram</span><b data-v="ram">—</b></div>
-      <div class="vstat"><span class="mono">backup</span><b data-v="backup">—</b></div>
-    </div>
-    <div class="avail" data-avail><div class="avail-bars" data-spark>{{ range seq 48 }}<span class="empty"></span>{{ end }}</div><span class="mono" data-avail-text>24 h · —</span></div>
-  </section>
-</div>
-
-<section class="tile">
-  <h2 class="mini mono">guests</h2>
-  <div class="table-wrap">
-  <table class="guests">
-    <thead><tr><th></th><th>role</th><th>software</th><th>type</th><th>vCPU</th><th>RAM</th><th>disk</th></tr></thead>
-    <tbody>
-    {{- range .Params.guests }}
-      <tr data-role="{{ .role }}"><td><i></i></td><td class="mono">{{ .role }}</td><td>{{ .sw }}</td><td class="mono">{{ .kind }}</td>
-      {{- with .shared }}<td colspan="3" class="muted">{{ . }}</td>{{ else }}<td class="mono">{{ .cpu | default "·" }}</td><td class="mono">{{ .ram | default "·" }}</td><td class="mono">{{ .disk | default "·" }}</td>{{ end }}</tr>
-    {{- end }}
-    </tbody>
-  </table>
+<section class="tile lab-panel" data-live aria-label="Live status">
+  <div class="panel-head">
+    <h2 class="mini mono">live status</h2>
+    <span class="live-badge mono waiting" data-live-badge>connecting…</span>
   </div>
-  <p class="muted small">Dots are live once the lab is reporting. Also on the box: a book server and a small drawing app for the TV.</p>
+  <div class="vstats">
+    <div class="vstat"><span class="mono">uptime</span><b data-v="uptime">—</b></div>
+    <div class="vstat"><span class="mono">cpu</span><b data-v="cpu">—</b></div>
+    <div class="vstat"><span class="mono">ram</span><b data-v="ram">—</b></div>
+    <div class="vstat"><span class="mono">backup</span><b data-v="backup">—</b></div>
+  </div>
+  <div class="avail" data-avail><div class="avail-bars" data-spark>{{ range seq 48 }}<span class="empty"></span>{{ end }}</div><span class="mono" data-avail-text>24 h · —</span></div>
 </section>
 
 <section class="tile">
   <h2 class="mini mono">architecture</h2>
   {{ partial "homelab-diagram.html" . }}
 </section>
-
-<article class="doc prose">{{ .Content }}</article>
 {{ end }}
