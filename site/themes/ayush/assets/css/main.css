@@ -217,3 +217,8 @@ h3 { font-size: 1.1rem; margin: 1.75rem 0 0.5rem; }
 .site-footer a { color: var(--muted); }
 .site-footer a:hover { color: var(--fg); }
 .dot { margin: 0 0.4rem; }
+
+/* Diagrams */
+.diagram { margin: 1.5rem 0; }
+.diagram svg { display: block; width: 100%; height: auto; }
+.diagram figcaption { font-size: 0.8rem; margin-top: 0.4rem; }
