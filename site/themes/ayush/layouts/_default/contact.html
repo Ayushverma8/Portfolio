@@ -1,0 +1,42 @@
+{{ define "main" }}
+{{- $email := .Params.email -}}
+<header class="page-hero">
+  <span class="tile-label mono">~/contact</span>
+  <h1>Say hi.</h1>
+  <p class="lead">I'm always up for a good conversation: infrastructure, homelabs, or the three hours you spent debugging a missing semicolon.</p>
+</header>
+
+<section class="tile mailcard">
+  <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mono">mail</span></div>
+  <div class="term-body mono">
+    <p><span class="muted">$</span> mail <b class="addr">{{ $email }}</b></p>
+    <p class="muted">Subject: <span class="type" data-type='{{ .Params.reasons | jsonify }}'>{{ index .Params.reasons 0 }}</span><span class="cursor" aria-hidden="true"></span></p>
+  </div>
+  <div class="mail-actions">
+    <a class="btn btn-primary mono" href="mailto:{{ $email }}">open mail app →</a>
+    <button class="btn mono" type="button" data-copy="{{ $email }}">copy address</button>
+  </div>
+</section>
+
+<div class="contact-grid">
+  <section class="tile clock" aria-live="polite">
+    <span class="tile-label mono">~/time</span>
+    <p class="clock-time" data-clock>--:--</p>
+    <p class="muted mono small-line">in Toronto <span data-tz></span> · <span data-doing>probably around</span></p>
+  </section>
+
+  {{- range .Params.links }}
+  <a class="tile link-tile" href="{{ .url }}" rel="me noopener">
+    <span class="tile-label mono">~/{{ .label }}</span>
+    <h2>{{ .handle }} <span class="arrow">↗</span></h2>
+    <p class="muted">{{ .note }}</p>
+  </a>
+  {{- end }}
+</div>
+
+<section class="tile">
+  <span class="tile-label mono">~/good-reasons-to-write</span>
+  <ul class="chips mono reasons">{{ range .Params.reasons }}<li>{{ . }}</li>{{ end }}</ul>
+  <p class="muted small">Email is the most reliable way to reach me. I read everything that isn't a sales pitch.</p>
+</section>
+{{ end }}

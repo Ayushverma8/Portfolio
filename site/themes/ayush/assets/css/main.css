@@ -376,3 +376,37 @@ main > .tile { margin-bottom: 1rem; }
 @media (max-width: 52rem) {
   .vstats { grid-template-columns: 1fr 1fr; }
 }
+
+/* ===== Contact page ===== */
+.mailcard { padding: 0; overflow: hidden; margin-bottom: 1rem; }
+.term-bar { display: flex; align-items: center; gap: 0.4rem; padding: 0.6rem 0.9rem; border-bottom: 1px solid var(--border); background: var(--bg); }
+.term-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--border); }
+.term-bar i:nth-child(1) { background: var(--accent-2); } .term-bar i:nth-child(2) { background: #d99a1e; } .term-bar i:nth-child(3) { background: var(--accent); }
+.term-bar span { margin-left: auto; font-size: 0.7rem; color: var(--muted); }
+.term-body { padding: 1.4rem 1.4rem 0.4rem; font-size: clamp(1rem, 2.4vw, 1.35rem); }
+.term-body p { margin: 0 0 0.6rem; }
+.term-body .addr { color: var(--accent); font-weight: 600; }
+.term-body .muted { font-size: 0.8em; }
+.term-body .type { color: var(--fg); }
+.mail-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; padding: 0.6rem 1.4rem 1.4rem; }
+.btn { font: inherit; font-size: 0.85rem; cursor: pointer; text-decoration: none; padding: 0.55rem 0.95rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--fg); }
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.btn-primary:hover { background: var(--accent-2); border-color: var(--accent-2); color: #fff; }
+.btn.done { border-color: var(--accent); color: var(--accent); }
+
+.contact-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+.clock-time { font: 600 clamp(2.2rem, 5vw, 3rem)/1.1 var(--mono); letter-spacing: -0.02em; margin: 0.5rem 0 0.3rem; }
+.small-line { font-size: 0.78rem; margin: 0; }
+.link-tile h2 { font-size: 1.2rem; margin: 0.4rem 0 0.4rem; }
+.link-tile .arrow { color: var(--muted); font-weight: 400; transition: transform 0.15s ease; display: inline-block; }
+.link-tile:hover .arrow { color: var(--accent); transform: translate(2px, -2px); }
+.link-tile p { font-size: 0.85rem; margin: 0; }
+.reasons { margin-top: 0.7rem; }
+main > .tile { margin-bottom: 1rem; }
+
+@media (max-width: 52rem) {
+  .contact-grid { grid-template-columns: 1fr 1fr; }
+  .contact-grid .clock { grid-column: 1 / -1; }
+}
+@media (max-width: 34rem) { .contact-grid { grid-template-columns: 1fr; } }

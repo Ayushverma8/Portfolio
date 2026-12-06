@@ -137,3 +137,58 @@
   load();
   setInterval(load, 60000);
 })();
+
+// Contact page: copy address, local time in Toronto, cycling subject line.
+(function () {
+  var copy = document.querySelector("[data-copy]");
+  if (copy) {
+    copy.addEventListener("click", function () {
+      var text = copy.dataset.copy, label = copy.textContent;
+      var done = function () {
+        copy.textContent = "copied ✓"; copy.classList.add("done");
+        setTimeout(function () { copy.textContent = label; copy.classList.remove("done"); }, 1800);
+      };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, function () {});
+      else {
+        var t = document.createElement("textarea"); t.value = text; document.body.appendChild(t);
+        t.select(); try { document.execCommand("copy"); done(); } catch (e) {} t.remove();
+      }
+    });
+  }
+
+  var clock = document.querySelector("[data-clock]");
+  if (clock) {
+    var tz = document.querySelector("[data-tz]"), doing = document.querySelector("[data-doing]");
+    var fmt = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto", hour: "2-digit", minute: "2-digit", hour12: false });
+    var zone = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto", timeZoneName: "short" });
+    var tick = function () {
+      var now = new Date(), hm = fmt.format(now), h = parseInt(hm, 10) % 24;
+      var month = +new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto", month: "numeric" }).format(now);
+      var summer = month >= 4 && month <= 10;
+      clock.textContent = hm;
+      var part = zone.formatToParts(now).find(function (p) { return p.type === "timeZoneName"; });
+      tz.textContent = part ? "(" + part.value + ")" : "";
+      doing.textContent =
+        h < 6 ? "probably asleep" :
+        h < 9 ? (summer ? "probably out on an early ride" : "probably on the first coffee") :
+        h < 17 ? "probably at work" :
+        h < 21 ? (summer ? "probably on the bike" : "probably in the homelab") :
+        "probably winding down";
+    };
+    tick(); setInterval(tick, 30000);
+  }
+
+  var type = document.querySelector("[data-type]");
+  if (type && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var items = JSON.parse(type.dataset.type), i = 0;
+    setInterval(function () {
+      i = (i + 1) % items.length;
+      var word = items[i], n = 0;
+      type.textContent = "";
+      var step = setInterval(function () {
+        type.textContent = word.slice(0, ++n);
+        if (n >= word.length) clearInterval(step);
+      }, 45);
+    }, 3200);
+  }
+})();

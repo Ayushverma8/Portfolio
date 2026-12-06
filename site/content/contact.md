@@ -1,14 +1,11 @@
 ---
 title: "Contact"
-description: "How to reach me."
+description: "How to reach Ayush: email, GitHub and LinkedIn."
+layout: "contact"
+wide: true
+email: "hi@ayush.ca"
+reasons: ["infrastructure & devops roles", "homelab questions", "a ride around Toronto", "feedback on this site"]
+links:
+  - { label: "github",   handle: "Ayushverma8", url: "https://github.com/Ayushverma8", note: "code, old projects, and this site's source" }
+  - { label: "linkedin", handle: "ayushverma8", url: "https://www.linkedin.com/in/ayushverma8/", note: "work history and the formal version of me" }
 ---
-
-I'm always up for a good conversation: tech, homelabs, or the three hours you spent debugging a missing semicolon.
-
-| | |
-|---|---|
-| email | [hi@ayush.ca](mailto:hi@ayush.ca) |
-| github | [Ayushverma8](https://github.com/Ayushverma8) |
-| linkedin | [ayushverma8](https://www.linkedin.com/in/ayushverma8/) |
-
-Email is the most reliable way to reach me.
