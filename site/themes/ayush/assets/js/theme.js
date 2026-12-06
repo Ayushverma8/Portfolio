@@ -227,3 +227,35 @@
     if (e.key === "Escape" && help) help.hidden = true;
   });
 })();
+
+// 90-day uptime bars and incidents from /api/uptime (text only, never HTML).
+(function () {
+  var box = document.querySelector("[data-uptime]");
+  if (!box || !window.fetch) return;
+  fetch("/api/uptime", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d || !d.days || !d.days.length) return;
+    var bars = box.querySelector("[data-ubars]");
+    bars.textContent = "";
+    d.days.forEach(function (x) {
+      var s = document.createElement("span");
+      if (x.pct === null) s.className = "none";
+      else if (x.pct < 95) s.className = "bad";
+      else if (x.pct < 99.5) s.className = "warn";
+      s.title = x.d + (x.pct === null ? ": not tracked yet" : ": " + x.pct + "%");
+      bars.appendChild(s);
+    });
+    box.querySelector("[data-uptime-overall]").textContent = d.overall === null ? "—" : d.overall + "% over " + d.tracked_days + " day" + (d.tracked_days === 1 ? "" : "s");
+    box.querySelector("[data-uptime-since]").textContent = d.tracked_days < 90 ? "tracking since " + d.days.find(function (x) { return x.pct !== null; }).d : "";
+    var ul = box.querySelector("[data-incidents]");
+    ul.textContent = "";
+    if (!d.incidents.length) {
+      var li = document.createElement("li"); li.className = "ok"; li.textContent = "No incidents recorded."; ul.appendChild(li);
+    }
+    d.incidents.forEach(function (i) {
+      var li = document.createElement("li"), b = document.createElement("b");
+      b.textContent = new Date(i.start).toLocaleString("en-CA", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "America/Toronto" });
+      li.append(b, " · " + i.what + " · " + i.mins + " min");
+      ul.appendChild(li);
+    });
+  }).catch(function () {});
+})();

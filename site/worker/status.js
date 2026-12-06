@@ -79,6 +79,11 @@ export async function onRequestPost({ request, env }) {
   const ok = Object.values(data.up).filter(Boolean).length;
   const history = [...(prev.history || []), [now, ok, total]].slice(-HISTORY);
   await env.STATUS.put(KEY, JSON.stringify({ latest: { at: now, ...data }, history }));
+  if (env.UPTIME) {
+    const down = Object.entries(data.up).filter(([, v]) => !v).map(([k]) => k).sort().join(",");
+    await env.UPTIME.prepare("INSERT OR REPLACE INTO checks (ts, ok, total, down) VALUES (?, ?, ?, ?)").bind(now, ok, total, down).run();
+    if (Math.random() < 0.01) await env.UPTIME.prepare("DELETE FROM checks WHERE ts < ?").bind(now - 100 * 86400000).run();
+  }
   return json({ ok: true });
 }
 

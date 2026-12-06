@@ -11,6 +11,10 @@
     "run_worker_first": true,
     "not_found_handling": "404-page"
   },
+  "d1_databases": [
+    { "binding": "UPTIME", "database_name": "portfolio-uptime", "database_id": "e25bd22a-7e05-4652-b818-d0ceb8125dee" }
+  ],
+  "triggers": { "crons": ["17 9 * * *"] },
   "kv_namespaces": [
     { "binding": "STATUS", "id": "a7bbcaa7a1c34b36a63a03d30926200e" }
   ],

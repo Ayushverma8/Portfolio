@@ -1,0 +1,8 @@
+{{- /* Public repo metadata from GitHub at build time (rebuilt nightly). Empty map on failure. */ -}}
+{{- $m := dict -}}
+{{- with try (resources.GetRemote "https://api.github.com/users/Ayushverma8/repos?per_page=100&sort=pushed" (dict "headers" (dict "Accept" "application/vnd.github+json" "User-Agent" "ayush.ca-build"))) -}}
+  {{- with .Value -}}{{- range transform.Unmarshal .Content -}}
+    {{- $m = merge $m (dict (lower .name) (dict "stars" .stargazers_count "pushed" .pushed_at "lang" .language)) -}}
+  {{- end -}}{{- end -}}
+{{- end -}}
+{{- return $m -}}

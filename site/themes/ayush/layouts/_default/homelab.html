@@ -19,6 +19,16 @@
   <div class="avail" data-avail><div class="avail-bars" data-spark>{{ range seq 48 }}<span class="empty"></span>{{ end }}</div><span class="mono" data-avail-text>24 h · —</span></div>
 </section>
 
+<section class="tile uptime" data-uptime>
+  <div class="panel-head">
+    <h2 class="mini mono">90-day uptime</h2>
+    <span class="mono muted" data-uptime-overall>—</span>
+  </div>
+  <div class="ubars" data-ubars aria-label="Daily availability, last 90 days">{{ range seq 90 }}<span class="none"></span>{{ end }}</div>
+  <div class="ulegend mono muted"><span>90 days ago</span><span data-uptime-since></span><span>today</span></div>
+  <ul class="incidents mono" data-incidents></ul>
+</section>
+
 <section class="tile">
   <h2 class="mini mono">architecture</h2>
   {{ partial "homelab-diagram.html" . }}

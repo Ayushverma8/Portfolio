@@ -1,4 +1,5 @@
 {{ define "main" }}
+{{- $gh := partial "github-repos.html" . -}}
 <header class="page-hero">
   <span class="tile-label mono">~/projects</span>
   <h1>{{ .Title }}</h1>
@@ -11,6 +12,10 @@
     <div class="proj-head"><h2>{{ .name }}</h2>{{ with .badge }}<span class="badge mono">{{ . }}</span>{{ end }}</div>
     <p>{{ .body }}</p>
     <ul class="chips mono">{{ range .tags }}<li>{{ . }}</li>{{ end }}</ul>
+    {{- $repo := "" }}{{ if hasPrefix .url "https://github.com/Ayushverma8/" }}{{ $repo = lower (strings.TrimPrefix "https://github.com/Ayushverma8/" .url) }}{{ end }}
+    {{- with and $repo (index $gh $repo) }}
+    <p class="gh mono">{{ with .stars }}★ {{ . }} · {{ end }}updated {{ (time.AsTime .pushed).Format "Jan 2006" }}</p>
+    {{- end }}
   </a>
   {{- end }}
 </div>
