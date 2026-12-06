@@ -2,7 +2,6 @@
 // and strict security headers on every response.
 import { onRequestGet, onRequestPost } from "./status.js";
 import { onRequestGet as uptimeGet } from "./uptime.js";
-import { syncRides } from "./strava.js";
 
 const CSP = [
   "default-src 'none'",
@@ -53,12 +52,6 @@ async function route(request, env) {
     url.hostname = "ayush.ca";
     return new Response(null, { status: 301, headers: { location: url.toString() } });
   }
-  if (url.pathname === "/api/rides") {
-    const rides = env.STATUS && (await env.STATUS.get("rides"));
-    return rides
-      ? new Response(rides, { headers: { "content-type": "application/json", "cache-control": "public, max-age=3600" } })
-      : Response.json({ error: "no synced rides yet" }, { status: 404 });
-  }
   if (url.pathname === "/api/uptime") {
     if (request.method !== "GET") return new Response("method not allowed", { status: 405, headers: { allow: "GET" } });
     if (!env.UPTIME) return Response.json({ days: [], overall: null, incidents: [] });
@@ -81,13 +74,8 @@ export default {
   async fetch(request, env) {
     return secure(await route(request, env));
   },
-  // Nightly: sync rides from Strava (if configured), then rebuild so build-time data is fresh.
+  // Nightly rebuild so build-time GitHub data stays fresh.
   async scheduled(event, env, ctx) {
-    ctx.waitUntil((async () => {
-      if (env.STRAVA_CLIENT_ID && env.STRAVA_REFRESH_TOKEN) {
-        try { await syncRides(env); } catch (e) { console.log("strava sync failed", e.message); }
-      }
-      if (env.DEPLOY_HOOK) await fetch(env.DEPLOY_HOOK, { method: "POST" });
-    })());
+    if (env.DEPLOY_HOOK) ctx.waitUntil(fetch(env.DEPLOY_HOOK, { method: "POST" }));
   },
 };

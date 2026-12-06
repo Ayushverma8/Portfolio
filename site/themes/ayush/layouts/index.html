@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{- $r := partial "rides-data.html" . -}}
+{{- $r := hugo.Data.rides -}}
 {{- $years := sub now.Year 2016 -}}
 {{- $logan := 5959 -}}
 {{- $p := math.Min 100 (math.Round (mul 100 (div (float $r.climb) $logan))) -}}

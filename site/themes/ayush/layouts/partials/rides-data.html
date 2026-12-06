@@ -1,6 +1,0 @@
-{{- /* Synced rides from the Worker (fresh nightly); falls back to data/rides.json. */ -}}
-{{- $r := hugo.Data.rides -}}
-{{- with try (resources.GetRemote "https://ayush.ca/api/rides") -}}
-  {{- with .Value -}}{{- with transform.Unmarshal .Content -}}{{- if .rides -}}{{- $r = . -}}{{- end -}}{{- end -}}{{- end -}}
-{{- end -}}
-{{- return $r -}}

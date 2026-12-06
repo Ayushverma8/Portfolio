@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{- $r := partial "rides-data.html" . -}}
+{{- $r := hugo.Data.rides -}}
 {{- $logan := 5959 -}}{{- $tch := 7821 -}}
 {{- $months := slice "Jan" "Feb" "Mar" "Apr" "May" "Jun" "Jul" "Aug" "Sep" "Oct" "Nov" "Dec" -}}
 <header class="page-hero">
