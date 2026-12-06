@@ -1,0 +1,15 @@
+{{ define "main" }}
+<section class="notfound">
+  <div class="tile mailcard">
+    <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mono">bash</span></div>
+    <div class="term-body mono">
+      <p><span class="muted">$</span> cd <span data-path>/that-page</span></p>
+      <p class="err">bash: cd: <span data-path>/that-page</span>: No such file or directory</p>
+      <p><span class="muted">$</span> ls ~</p>
+      <p class="ls"><a href="{{ "/" | relURL }}">home/</a> <a href="{{ "/homelab/" | relURL }}">homelab/</a> <a href="{{ "/rides/" | relURL }}">rides/</a> <a href="{{ "/contact/" | relURL }}">contact/</a></p>
+      <p><span class="muted">$</span> <span class="cursor" aria-hidden="true"></span></p>
+    </div>
+  </div>
+  <p class="muted small">404: that page doesn't exist. Try one of the folders above.</p>
+</section>
+{{ end }}

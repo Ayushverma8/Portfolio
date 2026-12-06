@@ -436,3 +436,9 @@ main > .tile { margin-bottom: 1rem; }
 .diagram .s{fill:var(--muted);font:11px var(--mono)}
 .diagram .l{stroke:var(--muted);stroke-width:1.2;fill:none;stroke-dasharray:4 3}
 .diagram .a{fill:var(--accent-2);font:600 11px var(--mono)}
+
+/* 404 */
+.notfound { max-width: 44rem; margin: 3rem auto 2rem; }
+.notfound .term-body { font-size: clamp(0.95rem, 2.2vw, 1.15rem); padding-bottom: 1.2rem; }
+.notfound .err { color: var(--accent-2); }
+.notfound .ls a { margin-right: 1.1rem; color: var(--link); }

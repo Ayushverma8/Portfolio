@@ -34,8 +34,18 @@ function secure(response) {
   return r;
 }
 
+// RFC 9116: where to report security issues.
+const SECURITY_TXT = `Contact: mailto:hi@ayush.ca
+Expires: 2027-12-31T23:59:59Z
+Preferred-Languages: en
+Canonical: https://ayush.ca/.well-known/security.txt
+`;
+
 async function route(request, env) {
   const url = new URL(request.url);
+  if (url.pathname === "/.well-known/security.txt" || url.pathname === "/security.txt") {
+    return new Response(SECURITY_TXT, { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=86400" } });
+  }
   // One canonical host: www.ayush.ca -> ayush.ca (keeps path and query).
   if (url.hostname === "www.ayush.ca") {
     url.hostname = "ayush.ca";

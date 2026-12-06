@@ -195,3 +195,13 @@
     }, 3200);
   }
 })();
+
+// 404 page: show the path the visitor tried (as text, never HTML).
+(function () {
+  var els = document.querySelectorAll("[data-path]");
+  if (!els.length) return;
+  var p = location.pathname;
+  try { p = decodeURI(p); } catch (e) {}
+  p = p.slice(0, 80);
+  els.forEach(function (el) { el.textContent = p; });
+})();
