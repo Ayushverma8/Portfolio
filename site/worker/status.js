@@ -1,11 +1,11 @@
-// /api/status: live homelab status for the homepage.
+// /api/status handlers: live homelab status for the homepage (used by worker/index.js).
 //
 // POST: the homelab pushes a small, allowlisted summary every 5 minutes.
 //       Needs `Authorization: Bearer <STATUS_TOKEN>` (a Pages secret).
 // GET:  anyone can read the latest summary plus 24 h of availability.
 //
 // Nothing here can reach the homelab: the lab pushes out, visitors only read KV.
-// Bindings (Pages project settings): KV namespace STATUS, secret STATUS_TOKEN.
+// Bindings (Worker settings): KV namespace STATUS, secret STATUS_TOKEN.
 
 const ROLES = ["dns", "proxy", "vpn", "dashboard", "media", "files", "notify", "dev-vm"];
 const NUMS = { uptime_days: [0, 36500], cpu: [0, 100], ram: [0, 100] };
