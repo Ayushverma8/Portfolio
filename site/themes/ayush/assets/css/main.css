@@ -428,3 +428,11 @@ main > .tile { margin-bottom: 1rem; }
   .kpis { grid-template-columns: 1fr 1fr; }
   .two-up { grid-template-columns: 1fr; }
 }
+
+/* homelab diagram (moved out of inline <style> for a strict CSP) */
+.diagram .b{fill:var(--bg-soft);stroke:var(--border);stroke-width:1.5}
+.diagram .h{fill:var(--bg);stroke:var(--accent);stroke-width:1.5}
+.diagram .t{fill:var(--fg);font:600 13px var(--mono)}
+.diagram .s{fill:var(--muted);font:11px var(--mono)}
+.diagram .l{stroke:var(--muted);stroke-width:1.2;fill:none;stroke-dasharray:4 3}
+.diagram .a{fill:var(--accent-2);font:600 11px var(--mono)}
