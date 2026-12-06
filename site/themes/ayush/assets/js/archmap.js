@@ -16,22 +16,31 @@
   var panel = root.querySelector("[data-panel]");
   var plain = false;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var STORE = "archmap-layout-v1";
+  // Narrow screens get their own vertical layout instead of a scaled-down (or scrolling) wide one.
+  var NARROW = root.clientWidth < 640;
+  var W = NARROW ? 400 : 1000, H = NARROW ? 900 : 620;
+  svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+  var STORE = NARROW ? "archmap-layout-v1-narrow" : "archmap-layout-v1";
+  var NARROW_POS = { internet: [298, 45], remote: [105, 45], router: [200, 135], sw: [200, 225], node01: [200, 325], node02: [200, 740] };
 
   // ---------- build the graph ----------
   var nodes = {}, links = [];
-  data.nodes.forEach(function (n) { nodes[n.id] = Object.assign({ w: n.kind === "host" ? 190 : 170, h: 54 }, n); });
+  data.nodes.forEach(function (n) {
+    var p = NARROW && NARROW_POS[n.id];
+    nodes[n.id] = Object.assign({ w: n.kind === "host" ? (NARROW ? 180 : 190) : (NARROW ? 175 : 170), h: 54 }, n, p ? { x: p[0], y: p[1] } : {});
+  });
 
-  // place services under their host (2 rows of 4 for node-01)
+  // place services under their host (2 rows of 4 on wide screens, 2 columns on narrow)
   var byHost = {};
   data.services.forEach(function (s) { (byHost[s.host] = byHost[s.host] || []).push(s); });
   Object.keys(byHost).forEach(function (h) {
-    var host = nodes[h], list = byHost[h], perRow = 4, gap = 148;
+    var host = nodes[h], list = byHost[h], perRow = NARROW ? 2 : 4, gap = NARROW ? 190 : 148;
     list.forEach(function (s, i) {
       var row = Math.floor(i / perRow), col = i % perRow;
       var cols = Math.min(perRow, list.length - row * perRow);
       var x = host.x - ((cols - 1) * gap) / 2 + col * gap;
-      nodes[s.id] = Object.assign({ kind: "svc", x: Math.max(60, Math.min(940, x)), y: host.y + 120 + row * 74, w: 140, h: 46 }, s);
+      var y = host.y + (NARROW ? 95 : 120) + row * (NARROW ? 68 : 74);
+      nodes[s.id] = Object.assign({ kind: "svc", x: Math.max(60, Math.min(W - 60, x)), y: y, w: NARROW ? 175 : 140, h: 46 }, s);
       links.push({ a: h, b: s.id, speed: "virtual", label: "", plain: "", planned: s.planned });
     });
   });
@@ -52,7 +61,8 @@
 
   links.forEach(function (l) {
     l.el = el("line", { class: "ln ln-" + l.speed + (l.planned ? " planned" : "") }, gLinks);
-    if (l.label) {
+    // on narrow screens the long vertical links to node-02 would put their labels over the services
+    if (l.label && !(NARROW && (l.b === "node02" || l.speed === "tunnel"))) {
       l.tag = el("text", { class: "ln-label" }, gLinks);
     }
   });
@@ -89,7 +99,7 @@
   // grow each box to fit its text (labels differ between the two views)
   function fit() {
     Object.keys(nodes).forEach(function (id) {
-      var n = nodes[id], base = n.kind === "svc" ? 140 : n.kind === "host" ? 190 : 170;
+      var n = nodes[id], base = n.kind === "svc" ? (NARROW ? 175 : 140) : n.kind === "host" ? (NARROW ? 180 : 190) : (NARROW ? 175 : 170);
       if (n.kind === "svc") {
         n.w = base; // fixed width in the grid; trim long text, full text is in the details panel
         [n.t1, n.t2].forEach(function (t) {
@@ -101,7 +111,7 @@
         var need = 40 + Math.max(n.t1.getComputedTextLength(), n.t2.getComputedTextLength()) + (id === "router" ? 22 : 0);
         n.w = Math.max(base, Math.ceil(need));
       }
-      n.x = Math.max(n.w / 2 + 8, Math.min(1000 - n.w / 2 - 8, n.x));
+      n.x = Math.max(n.w / 2 + 8, Math.min(W - n.w / 2 - 8, n.x));
       n.box.setAttribute("x", -n.w / 2); n.box.setAttribute("width", n.w);
       n.dot.setAttribute("cx", -n.w / 2 + 14);
       n.t1.setAttribute("x", -n.w / 2 + 26); n.t2.setAttribute("x", -n.w / 2 + 26);
@@ -191,7 +201,7 @@
   gNodes.addEventListener("pointermove", function (e) {
     if (!drag) return;
     var p = pt(e);
-    var nx = Math.max(60, Math.min(940, p.x + drag.dx)), ny = Math.max(30, Math.min(590, p.y + drag.dy));
+    var nx = Math.max(60, Math.min(W - 60, p.x + drag.dx)), ny = Math.max(30, Math.min(H - 30, p.y + drag.dy));
     if (Math.abs(nx - drag.n.x) + Math.abs(ny - drag.n.y) > 1) drag.moved = true;
     drag.n.x = nx; drag.n.y = ny; layout();
   });

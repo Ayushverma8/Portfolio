@@ -81,7 +81,7 @@ a:hover { text-decoration-thickness: 2px; }
 /* faint topographic contours behind the header */
 .site-header::before {
   content: ""; position: absolute; z-index: -1; pointer-events: none;
-  inset: 0 -40vw; background: var(--accent); opacity: 0.08;
+  top: 0; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw; background: var(--accent); opacity: 0.08;
   -webkit-mask: url("/img/contours.svg") center / 900px auto repeat-x;
           mask: url("/img/contours.svg") center / 900px auto repeat-x;
 }
@@ -151,7 +151,7 @@ h3 { font-size: 1.1rem; margin: 1.75rem 0 0.5rem; }
   color: var(--fg) !important; background: var(--bg-soft) !important;
   font-family: var(--mono); font-size: 0.88rem; line-height: 1.5;
   background: var(--bg-soft); border: 1px solid var(--border);
-  padding: 0.9rem 1rem; border-radius: 8px; overflow-x: auto;
+  padding: 0.9rem 1rem; border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere;
 }
 .prose pre code { background: none; border: 0; padding: 0; }
 .prose blockquote {
@@ -180,7 +180,7 @@ h3 { font-size: 1.1rem; margin: 1.75rem 0 0.5rem; }
           mask: url("/img/ridge.svg") center / 100% 100% no-repeat;
 }
 .prose hr { margin: 2rem 0; }
-.season { white-space: nowrap; }
+.season { overflow-wrap: anywhere; }
 .site-footer p { margin: 0 0 0.3rem; }
 .site-footer a { color: var(--muted); }
 .site-footer a:hover { color: var(--fg); }
@@ -195,7 +195,7 @@ h3 { font-size: 1.1rem; margin: 1.75rem 0 0.5rem; }
 .stats {
   font-family: var(--mono); font-size: 0.9rem; line-height: 1.7;
   background: var(--bg-soft); border: 1px solid var(--border); border-radius: 8px;
-  padding: 0.9rem 1.1rem; margin: 1rem 0 1.5rem; overflow-x: auto;
+  padding: 0.9rem 1.1rem; margin: 1rem 0 1.5rem;
 }
 .stats .cmd { color: var(--muted); }
 .stats .cmd b { color: var(--accent); font-weight: 600; }
@@ -210,8 +210,8 @@ h3 { font-size: 1.1rem; margin: 1.75rem 0 0.5rem; }
 .bar { height: 10px; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 99px; overflow: hidden; margin-top: 0.3rem; }
 .bar > span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 99px; }
 
-.cal { margin: 0.5rem 0 1.5rem; overflow-x: auto; }
-.cal svg { display: block; width: 100%; min-width: 560px; height: auto; }
+.cal { margin: 0.5rem 0 1.5rem; }
+.cal svg { display: block; width: 100%; height: auto; }
 .cal .d { fill: var(--bg-soft); stroke: var(--border); stroke-width: 0.5; }
 .cal .l1 { fill: var(--accent); opacity: 0.3; }
 .cal .l2 { fill: var(--accent); opacity: 0.55; }
@@ -522,7 +522,8 @@ kbd { font: 0.72rem var(--mono); border: 1px solid var(--border); border-bottom-
 .hint { margin: -0.4rem 0 0.6rem; }
 .map-wrap { position: relative; border: 1px solid var(--border); border-radius: 10px; background:
   radial-gradient(circle, color-mix(in srgb, var(--muted) 22%, transparent) 1px, transparent 1.2px) 0 0 / 22px 22px, var(--bg); overflow: hidden; }
-.map-wrap svg { display: block; width: 100%; height: auto; touch-action: none; user-select: none; }
+.map-wrap svg { display: block; width: 100%; height: auto; touch-action: pan-y; user-select: none; }
+.map-wrap .nd { touch-action: none; }
 
 .ln { stroke: var(--muted); stroke-width: 1.4; opacity: 0.55; }
 .ln-3g { stroke: var(--accent); stroke-width: 5; opacity: 0.8; }
@@ -567,11 +568,14 @@ svg.focus .ln:not(.hot), svg.focus .nd:not(.hot) { opacity: 0.18; }
 @media (max-width: 52rem) { .tiers { grid-template-columns: 1fr 1fr; } .map-panel { position: static; width: auto; margin: 0.6rem; } }
 @media (max-width: 30rem) { .tiers { grid-template-columns: 1fr; } }
 @media (max-width: 40rem) {
-  .map-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .map-wrap svg { min-width: 720px; }
   .archmap .panel-head { flex-wrap: wrap; }
   .modes button { padding: 0.25rem 0.5rem; font-size: 0.68rem; white-space: nowrap; }
   .hint { margin-top: 0.5rem; }
-  .hint::after { content: " Scroll sideways to see it all."; }
   .ubars { gap: 1px; } .ubars span { min-width: 0; }
+}
+.cal-half { display: none; }
+@media (max-width: 40rem) {
+  .cal-full { display: none; }
+  .cal-half { display: block; }
+  .cal-half svg + svg { margin-top: 0.4rem; }
 }

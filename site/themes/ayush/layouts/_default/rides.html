@@ -42,7 +42,7 @@
   {{- $jan1 := time.AsTime (printf "%d-01-01" $y) -}}
   {{- $start := $jan1.AddDate 0 0 (sub 0 (int $jan1.Weekday)) -}}
   <h3 class="cal-year mono">{{ $y }} <span class="muted">· {{ lang.FormatNumber 0 .km }} km</span></h3>
-  <div class="cal">
+  <div class="cal cal-full">
     <svg viewBox="0 0 660 104" role="img" aria-label="Riding days in {{ $y }}">
       {{- range $i, $m := $months }}
         {{- $first := time.AsTime (printf "%d-%02d-01" $y (add $i 1)) -}}
@@ -60,6 +60,31 @@
         {{- end -}}
       {{- end }}
     </svg>
+  </div>
+  <div class="cal cal-half">
+    {{- range $h := slice 0 1 }}
+    {{- $c0 := cond (eq $h 0) 0 26 -}}{{- $c1 := cond (eq $h 0) 26 54 -}}
+    <svg viewBox="0 0 348 104" role="img" aria-label="Riding days in {{ $y }}, {{ cond (eq $h 0) "January to June" "July to December" }}">
+      {{- range $i, $m := $months }}
+        {{- $first := time.AsTime (printf "%d-%02d-01" $y (add $i 1)) -}}
+        {{- $col := div ($first.Sub $start).Hours 168 | int -}}
+        {{- if and (ge $col $c0) (lt $col $c1) }}<text x="{{ add 24 (mul (sub $col $c0) 12) }}" y="10">{{ $m }}</text>{{ end -}}
+      {{- end }}
+      <text x="0" y="40">Mon</text><text x="0" y="64">Wed</text><text x="0" y="88">Fri</text>
+      {{- range seq 0 377 }}
+        {{- $col := div . 7 -}}
+        {{- if and (ge $col $c0) (lt $col $c1) -}}
+        {{- $d := $start.AddDate 0 0 . -}}
+        {{- if eq $d.Year $y -}}
+          {{- $key := $d.Format "2006-01-02" -}}
+          {{- $km := index $days $key | default 0 -}}
+          {{- $lvl := cond (eq $km 0) "" (cond (lt $km 20) "l1" (cond (lt $km 40) "l2" (cond (lt $km 60) "l3" "l4"))) -}}
+          <rect class="d {{ $lvl }}" x="{{ add 24 (mul (sub $col $c0) 12) }}" y="{{ add 16 (mul (mod . 7) 12) }}" width="10" height="10" rx="2">{{ if $km }}<title>{{ $d.Format "Jan 2" }}: {{ $km }} km</title>{{ end }}</rect>
+        {{- end -}}
+        {{- end -}}
+      {{- end }}
+    </svg>
+    {{- end }}
   </div>
 {{- end }}
   <div class="legend">less <i style="background:var(--bg);border:1px solid var(--border)"></i><i style="background:var(--accent);opacity:.3"></i><i style="background:var(--accent);opacity:.55"></i><i style="background:var(--accent);opacity:.8"></i><i style="background:var(--accent-2)"></i> 60 km+</div>
