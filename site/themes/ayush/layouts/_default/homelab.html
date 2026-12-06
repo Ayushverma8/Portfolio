@@ -25,10 +25,10 @@
       <h3 class="mono tier-{{ $tier }}">{{ $tier }}</h3>
       <ul>
         {{- range where $a.services "tier" $tier }}
-        <li{{ with .role }} data-role="{{ . }}"{{ end }}{{ if .planned }} class="planned"{{ end }}>
+        <li{{ with .role }} data-role="{{ . }}"{{ end }}>
           <i></i>
           <span class="mono nm"><span class="eng">{{ .label }}</span><span class="pln">{{ .plain }}</span></span>
-          <span class="ds"><span class="eng">{{ .desc }}</span><span class="pln">{{ .plainDesc }}</span>{{ if .planned }} · planned{{ end }}</span>
+          <span class="ds"><span class="eng">{{ .desc }}</span><span class="pln">{{ .plainDesc }}</span></span>
         </li>
         {{- end }}
       </ul>
@@ -61,7 +61,7 @@
   </div>
   <div class="map-legend mono muted">
     <span><i class="lg lg-3g"></i>3 Gbps</span><span><i class="lg lg-1g"></i>1 Gbps</span><span><i class="lg lg-virtual"></i>virtual</span>
-    <span><i class="lg lg-tunnel"></i>encrypted tunnel</span><span><i class="lg lg-planned"></i>planned</span><span>🔒 0 inbound ports</span>
+    <span><i class="lg lg-tunnel"></i>encrypted tunnel</span><span>🔒 0 inbound ports</span>
   </div>
   <script type="application/json" id="arch-data">{{ $a | jsonify | safeJS }}</script>
   <details class="as-text">

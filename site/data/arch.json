@@ -41,12 +41,12 @@
    "x": 100,
    "y": 300,
    "kind": "client",
-   "label": "your devices",
+   "label": "my devices",
    "sub": "phone · laptop · anywhere",
-   "plain": "you, away from home",
+   "plain": "me, away from home",
    "plainSub": "with a private key card",
-   "info": "Phones and laptops reach the lab from anywhere over an encrypted WireGuard mesh, not through an open port.",
-   "plainInfo": "When you're away, you carry a key card that works on a private side entrance. The public street has no door at all."
+   "info": "My phone and laptop reach the lab from anywhere over an encrypted WireGuard mesh, never through an open port.",
+   "plainInfo": "When I'm away, I carry a key card that works on a private side entrance. The public street has no door at all."
   },
   {
    "id": "node01",
@@ -66,12 +66,11 @@
    "y": 300,
    "kind": "host",
    "label": "node-02",
-   "sub": "backup node · planned",
+   "sub": "backup node",
    "plain": "the storage unit",
    "plainSub": "copies kept somewhere else",
-   "info": "Dedicated backup node (ordered, being set up): Proxmox Backup Server receiving nightly, deduplicated, verified backups from node-01. Its only job is backups.",
-   "plainInfo": "A separate storage unit. Every night, copies of everything are moved here, so a disaster in the main building doesn't lose anything.",
-   "planned": true
+   "info": "Dedicated backup node running Proxmox Backup Server. Its only job is backups: it receives nightly, deduplicated, verified backups from node-01.",
+   "plainInfo": "A separate storage unit. Every night, copies of everything are moved here, so a disaster in the main building doesn't lose anything."
   }
  ],
  "services": [
@@ -85,7 +84,7 @@
    "plain": "the key-card reader",
    "plainDesc": "private side entrance",
    "info": "Subnet router on a WireGuard-based mesh. Remote devices reach home services without any port open to the internet.",
-   "plainInfo": "The reader for your private key card. It's the only way in from outside, and it isn't on the street."
+   "plainInfo": "The reader for my private key card. It's the only way in from outside, and it isn't on the street."
   },
   {
    "id": "net-dns",
@@ -97,7 +96,7 @@
    "plain": "the receptionist",
    "plainDesc": "looks up addresses, refuses junk mail",
    "info": "Resolves names for the whole house and the tailnet, filters ads and trackers, and forwards upstream over DNS-over-HTTPS with DNSSEC.",
-   "plainInfo": "When you ask for a website, the receptionist looks up where it lives, and quietly throws away the junk mail and trackers."
+   "plainInfo": "When I ask for a website, the receptionist looks up where it lives, and quietly throws away the junk mail and trackers."
   },
   {
    "id": "net-edge",
@@ -133,7 +132,7 @@
    "desc": "alerts + ops bot",
    "plain": "the alarm system",
    "plainDesc": "calls me when something breaks",
-   "info": "Health checks every 5 minutes; a failure seen twice pages my phone, and so does the recovery. A chat bot answers status questions. It also feeds the live status on this page.",
+   "info": "Health checks every 5 minutes; a failure seen twice pages my phone, and so does the recovery. A chat bot answers my status questions. It also feeds the live status on this page.",
    "plainInfo": "An alarm that phones me if anything breaks, and again when it's fixed."
   },
   {
@@ -181,9 +180,8 @@
    "desc": "Proxmox Backup Server",
    "plain": "the archive",
    "plainDesc": "nightly copies of everything",
-   "info": "Planned: deduplicated, verified nightly backups of every guest on node-01. The existing off-site encrypted copy continues alongside.",
-   "plainInfo": "Planned: the archive in the storage unit where tonight's copies are kept.",
-   "planned": true
+   "info": "Nightly deduplicated, verified backups of every guest on node-01, alongside the encrypted off-site copy.",
+   "plainInfo": "The archive in the storage unit where each night's copies are kept."
   }
  ],
  "links": [
@@ -213,16 +211,14 @@
    "b": "node02",
    "speed": "1g",
    "label": "1 Gbps",
-   "plain": "hallway",
-   "planned": true
+   "plain": "hallway"
   },
   {
    "a": "node01",
    "b": "node02",
    "speed": "backup",
    "label": "nightly backups",
-   "plain": "nightly copies",
-   "planned": true
+   "plain": "nightly copies"
   },
   {
    "a": "remote",
