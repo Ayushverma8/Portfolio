@@ -12,7 +12,13 @@
   <p class="mono season" data-season-label>
     {{- if $riding }}riding season: open 🚲{{ else }}riding season: closed · homelab season ❄️{{ end -}}
   </p>
-  <p class="mono credit">built with Hugo · served by Cloudflare · press <kbd>?</kbd> for shortcuts</p>
+  <p class="mono credit">
+    <a href="https://developer.mozilla.org/en-US/observatory/analyze?host=ayush.ca" rel="noopener">A+ security</a>
+    <span class="dot" aria-hidden="true">·</span><a href="https://www.ssllabs.com/ssltest/analyze.html?d=ayush.ca" rel="noopener">A+ TLS</a>
+    <span class="dot" aria-hidden="true">·</span><a href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fayush.ca%2F" rel="noopener">100 lighthouse</a>
+    <span class="dot" aria-hidden="true">·</span>12 KB page
+    <span class="dot" aria-hidden="true">·</span>press <kbd>?</kbd> for shortcuts
+  </p>
   <div class="keys tile mono" data-keys hidden role="dialog" aria-label="Keyboard shortcuts">
     <b>shortcuts</b>
     <span><kbd>g</kbd> <kbd>h</kbd> home</span><span><kbd>g</kbd> <kbd>l</kbd> homelab</span><span><kbd>g</kbd> <kbd>r</kbd> rides</span>
