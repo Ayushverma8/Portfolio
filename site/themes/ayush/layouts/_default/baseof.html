@@ -37,5 +37,9 @@
   {{ partial "footer.html" . }}
   {{ $js := resources.Get "js/theme.js" | minify | fingerprint }}
   <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+  {{- if hugo.IsProduction }}
+  {{- /* Cloudflare Web Analytics: cookieless, no personal data. */}}
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6974c1c99bd949799e5d3b7b43b0d921"}'></script>
+  {{- end }}
 </body>
 </html>

@@ -5,11 +5,11 @@ import { onRequestGet as uptimeGet } from "./uptime.js";
 
 const CSP = [
   "default-src 'none'",
-  "script-src 'self'",
+  "script-src 'self' https://static.cloudflareinsights.com", // Cloudflare Web Analytics (cookieless)
   "style-src 'self'",
   "style-src-attr 'unsafe-inline'", // chart bar heights only; no inline <style> or scripts
   "img-src 'self' data:",
-  "connect-src 'self'",
+  "connect-src 'self' https://cloudflareinsights.com",
   "font-src 'self'",
   "manifest-src 'self'",
   "base-uri 'none'",
