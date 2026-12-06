@@ -18,6 +18,10 @@ disableKinds = ["taxonomy", "term", "rss"]
     url = "/rides/"
     weight = 20
   [[menus.main]]
+    name = "projects"
+    url = "/projects/"
+    weight = 25
+  [[menus.main]]
     name = "contact"
     url = "/contact/"
     weight = 30

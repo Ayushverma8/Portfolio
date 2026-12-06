@@ -7,8 +7,15 @@
     <a href="{{ site.Params.repo }}">source on GitHub</a>
     <span class="dot" aria-hidden="true">·</span>
     <span class="mono">online since 2016</span>
+    <a class="totop mono" href="#">↑ top</a>
   </p>
   <p class="mono season" data-season-label>
     {{- if $riding }}riding season: open 🚲{{ else }}riding season: closed · homelab season ❄️{{ end -}}
   </p>
+  <p class="mono credit">built with Hugo · served by Cloudflare · press <kbd>?</kbd> for shortcuts</p>
+  <div class="keys tile mono" data-keys hidden role="dialog" aria-label="Keyboard shortcuts">
+    <b>shortcuts</b>
+    <span><kbd>g</kbd> <kbd>h</kbd> home</span><span><kbd>g</kbd> <kbd>l</kbd> homelab</span><span><kbd>g</kbd> <kbd>r</kbd> rides</span>
+    <span><kbd>g</kbd> <kbd>p</kbd> projects</span><span><kbd>g</kbd> <kbd>c</kbd> contact</span><span><kbd>t</kbd> theme</span><span><kbd>esc</kbd> close</span>
+  </div>
 </footer>

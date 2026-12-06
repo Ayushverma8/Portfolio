@@ -12,11 +12,19 @@
  "by_year": [
   {
    "year": "2025",
-   "km": 687
+   "km": 687,
+   "rides": 31,
+   "climb": 1239,
+   "longest_km": 51.8,
+   "longest_date": "2025-08-05"
   },
   {
    "year": "2026",
-   "km": 1344
+   "km": 1344,
+   "rides": 54,
+   "climb": 4092,
+   "longest_km": 100.9,
+   "longest_date": "2026-08-25"
   }
  ],
  "by_month": [

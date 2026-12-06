@@ -205,3 +205,25 @@
   p = p.slice(0, 80);
   els.forEach(function (el) { el.textContent = p; });
 })();
+
+// Keyboard shortcuts: g then h/l/r/p/c to navigate, t for theme, ? for help.
+(function () {
+  var go = { h: "/", l: "/homelab/", r: "/rides/", p: "/projects/", c: "/contact/" };
+  var pending = false, timer;
+  var help = document.querySelector("[data-keys]");
+  document.addEventListener("keydown", function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.isContentEditable || /^(input|textarea|select)$/i.test(t.tagName))) return;
+    var k = e.key.toLowerCase();
+    if (pending) {
+      pending = false; clearTimeout(timer);
+      if (go[k]) { e.preventDefault(); location.href = go[k]; }
+      return;
+    }
+    if (k === "g") { pending = true; timer = setTimeout(function () { pending = false; }, 1200); return; }
+    if (k === "t") { var b = document.querySelector(".theme-toggle"); if (b) b.click(); return; }
+    if (e.key === "?" && help) { help.hidden = !help.hidden; return; }
+    if (e.key === "Escape" && help) help.hidden = true;
+  });
+})();

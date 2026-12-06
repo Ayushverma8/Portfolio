@@ -1,0 +1,26 @@
+{{ define "main" }}
+<header class="page-hero">
+  <span class="tile-label mono">~/projects</span>
+  <h1>{{ .Title }}</h1>
+  <p class="lead">{{ .Description }}</p>
+</header>
+
+<div class="proj-grid">
+  {{- range .Params.featured }}
+  <a class="tile proj" href="{{ .url }}"{{ if hasPrefix .url "http" }} rel="noopener"{{ end }}>
+    <div class="proj-head"><h2>{{ .name }}</h2>{{ with .badge }}<span class="badge mono">{{ . }}</span>{{ end }}</div>
+    <p>{{ .body }}</p>
+    <ul class="chips mono">{{ range .tags }}<li>{{ . }}</li>{{ end }}</ul>
+  </a>
+  {{- end }}
+</div>
+
+<section class="tile">
+  <h2 class="mini mono">older</h2>
+  <ul class="older">
+    {{- range .Params.older }}
+    <li><time class="mono">{{ .year }}</time><a href="{{ .url }}" rel="noopener">{{ .name }}</a><span class="muted">{{ .body }}</span></li>
+    {{- end }}
+  </ul>
+</section>
+{{ end }}

@@ -37,7 +37,14 @@ out = {
     "centuries": sum(1 for r in rides if r["km"] >= 100),
     "foot_km": round(sum(a["km"] for a in foot)),
     "foot_count": len(foot),
-    "by_year": [{"year": y, "km": round(k)} for y, k in sorted(years.items())],
+    "by_year": [
+        {"year": y, "km": round(k),
+         "rides": sum(1 for r in rides if r["date"][:4] == y),
+         "climb": round(sum(r["climb"] for r in rides if r["date"][:4] == y)),
+         "longest_km": round(max(r["km"] for r in rides if r["date"][:4] == y), 1),
+         "longest_date": max((r for r in rides if r["date"][:4] == y), key=lambda r: r["km"])["date"]}
+        for y, k in sorted(years.items())
+    ],
     "by_month": [round(k) for k in months],
     "days": {d: round(k, 1) for d, k in sorted(days.items())},
 }

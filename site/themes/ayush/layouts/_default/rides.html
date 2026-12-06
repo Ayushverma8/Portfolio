@@ -16,6 +16,24 @@
 </div>
 
 <section class="tile">
+  <span class="tile-label mono">~/rides/by-year</span>
+  <h2>Year by year</h2>
+  <div class="years">
+    {{- range sort $r.by_year "year" "desc" }}
+    <div class="year-card" id="y{{ .year }}">
+      <h3 class="mono"><a href="#y{{ .year }}">{{ .year }}</a></h3>
+      <dl>
+        <dt>distance</dt><dd>{{ lang.FormatNumber 0 .km }} km</dd>
+        <dt>rides</dt><dd>{{ .rides }}</dd>
+        <dt>climbed</dt><dd>{{ lang.FormatNumber 0 .climb }} m</dd>
+      </dl>
+      <p class="highlight"><span class="mono muted">best ride</span> {{ .longest_km }} km on {{ (time.AsTime .longest_date).Format "January 2" }}{{ if ge (float .longest_km) 100.0 }} · a century 🏅{{ end }}</p>
+    </div>
+    {{- end }}
+  </div>
+</section>
+
+<section class="tile">
   <span class="tile-label mono">~/rides/calendar</span>
   <h2>Every ride, every day</h2>
 {{- $days := $r.days -}}

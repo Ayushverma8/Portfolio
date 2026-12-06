@@ -442,3 +442,38 @@ main > .tile { margin-bottom: 1rem; }
 .notfound .term-body { font-size: clamp(0.95rem, 2.2vw, 1.15rem); padding-bottom: 1.2rem; }
 .notfound .err { color: var(--accent-2); }
 .notfound .ls a { margin-right: 1.1rem; color: var(--link); }
+
+/* Projects */
+.proj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1rem; }
+.proj { display: flex; flex-direction: column; }
+.proj-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; }
+.proj h2 { font-size: 1.05rem; margin: 0 0 0.4rem; }
+.proj p { font-size: 0.88rem; color: var(--muted); margin: 0 0 0.8rem; line-height: 1.5; flex: 1; }
+.proj .chips { margin: 0; font-size: 0.7rem; gap: 0.35rem; }
+.badge { font-size: 0.68rem; color: var(--accent-2); border: 1px solid var(--accent-2); border-radius: 99px; padding: 0.05rem 0.5rem; white-space: nowrap; }
+.older { list-style: none; padding: 0; margin: 0; }
+.older li { display: grid; grid-template-columns: 3.5rem 12rem 1fr; gap: 0.8rem; padding: 0.55rem 0; border-bottom: 1px dashed var(--border); font-size: 0.9rem; }
+.older li:last-child { border: 0; }
+.older time { color: var(--muted); font-size: 0.8rem; }
+@media (max-width: 52rem) { .proj-grid { grid-template-columns: 1fr 1fr; } .older li { grid-template-columns: 3rem 1fr; } .older li .muted { grid-column: 2; } }
+@media (max-width: 34rem) { .proj-grid { grid-template-columns: 1fr; } }
+
+/* Rides by year */
+.years { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
+.year-card { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 0.9rem 1rem; }
+.year-card h3 { margin: 0 0 0.6rem; font-size: 1rem; }
+.year-card h3 a { color: var(--accent-2); text-decoration: none; }
+.year-card dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.2rem 1rem; margin: 0 0 0.6rem; font-size: 0.9rem; }
+.year-card dt { color: var(--muted); font-family: var(--mono); font-size: 0.75rem; padding-top: 0.15rem; }
+.year-card dd { margin: 0; font-weight: 600; }
+.highlight { margin: 0; font-size: 0.85rem; border-top: 1px dashed var(--border); padding-top: 0.6rem; }
+.highlight .mono { font-size: 0.72rem; margin-right: 0.4rem; }
+
+/* Footer extras and shortcut help */
+.totop { float: right; color: var(--muted); text-decoration: none; }
+.totop:hover { color: var(--accent); }
+.credit { font-size: 0.72rem; opacity: 0.8; }
+kbd { font: 0.72rem var(--mono); border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 4px; padding: 0 0.3rem; background: var(--bg-soft); color: var(--fg); }
+.keys { position: fixed; right: 1rem; bottom: 1rem; z-index: 20; display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.8rem; box-shadow: 0 14px 30px -12px rgba(0,0,0,0.45); }
+.keys b { color: var(--accent-2); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.keys[hidden] { display: none; }
