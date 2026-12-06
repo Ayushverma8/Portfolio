@@ -45,3 +45,29 @@ jobs:
           tar -xzf "$f" gitleaks
       - name: Scan full history
         run: ./gitleaks git --redact --verbose --exit-code 1 .
+
+  lighthouse:
+    name: lighthouse
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install Hugo (pinned, checksum verified)
+        run: |
+          f=hugo_${HUGO_VERSION}_linux-amd64.tar.gz
+          curl -fsSLO "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/$f"
+          echo "${HUGO_SHA256}  $f" | sha256sum -c -
+          tar -xzf "$f" hugo && sudo mv hugo /usr/local/bin/
+      - run: hugo --minify -s site
+      - name: Lighthouse (fails if scores drop)
+        # The /api/* endpoints only exist on Cloudflare, so the expected 404s are excluded.
+        run: >-
+          npx --yes @lhci/cli@0.16.1 autorun
+          --collect.staticDistDir=site/public
+          --collect.url=http://localhost/ --collect.url=http://localhost/homelab/
+          --collect.url=http://localhost/rides/ --collect.url=http://localhost/projects/
+          --collect.url=http://localhost/contact/ --collect.numberOfRuns=2
+          --assert.assertions.categories:performance=error --assert.assertions.categories:performance.minScore=0.9
+          --assert.assertions.categories:accessibility=error --assert.assertions.categories:accessibility.minScore=1
+          --assert.assertions.categories:seo=error --assert.assertions.categories:seo.minScore=1
+          --assert.assertions.categories:best-practices=error --assert.assertions.categories:best-practices.minScore=0.9
+          --upload.target=temporary-public-storage
