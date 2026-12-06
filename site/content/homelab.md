@@ -1,7 +1,7 @@
 ---
 title: "Homelab"
-description: "Ayush Verma's homelab: live status, 90-day uptime and architecture of a Proxmox setup in Toronto."
+description: "Ayush Verma's homelab: a two-node Proxmox setup with live status, 90-day uptime and an interactive architecture map."
 layout: "homelab"
 wide: true
-summary: "One small PC at home that I run like production. Here's how it's put together, and how it's doing right now."
+summary: "A two-node Proxmox setup I run like production: virtualised services, a managed core switch, a dedicated backup node, and zero inbound ports."
 ---

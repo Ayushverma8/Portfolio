@@ -1,4 +1,5 @@
 {{ define "main" }}
+{{- $a := hugo.Data.arch -}}
 <header class="page-hero">
   <span class="tile-label mono">~/homelab</span>
   <h1>{{ .Title }}</h1>
@@ -17,6 +18,59 @@
     <div class="vstat"><span class="mono">backup</span><b data-v="backup">—</b></div>
   </div>
   <div class="avail" data-avail><div class="avail-bars" data-spark>{{ range seq 48 }}<span class="empty"></span>{{ end }}</div><span class="mono" data-avail-text>24 h · —</span></div>
+
+  <div class="tiers">
+    {{- range $tier := slice "net" "ops" "app" "dev" }}
+    <div class="tier">
+      <h3 class="mono tier-{{ $tier }}">{{ $tier }}</h3>
+      <ul>
+        {{- range where $a.services "tier" $tier }}
+        <li{{ with .role }} data-role="{{ . }}"{{ end }}{{ if .planned }} class="planned"{{ end }}>
+          <i></i>
+          <span class="mono nm"><span class="eng">{{ .label }}</span><span class="pln">{{ .plain }}</span></span>
+          <span class="ds"><span class="eng">{{ .desc }}</span><span class="pln">{{ .plainDesc }}</span>{{ if .planned }} · planned{{ end }}</span>
+        </li>
+        {{- end }}
+      </ul>
+    </div>
+    {{- end }}
+  </div>
+</section>
+
+<section class="tile archmap" data-archmap>
+  <div class="panel-head">
+    <h2 class="mini mono">architecture</h2>
+    <div class="modes mono" role="group" aria-label="View">
+      <button type="button" data-mode="eng" aria-pressed="true">engineer view</button>
+      <button type="button" data-mode="plain" aria-pressed="false">plain English</button>
+      <button type="button" class="reset" data-reset title="Reset layout">↺</button>
+    </div>
+  </div>
+  <p class="muted small hint">Drag any box. Click one for details. Hover to trace its path to the internet.</p>
+  <div class="map-wrap">
+    <svg viewBox="0 0 1000 620" role="group" aria-label="Interactive homelab architecture">
+      <g data-links></g><g data-flow></g><g data-nodes></g>
+    </svg>
+    <aside class="map-panel" data-panel hidden aria-live="polite">
+      <button type="button" class="close" data-p-close aria-label="Close">×</button>
+      <h3 data-p-title></h3>
+      <p class="mono muted" data-p-sub></p>
+      <p class="p-status mono" data-p-status></p>
+      <p data-p-body></p>
+    </aside>
+  </div>
+  <div class="map-legend mono muted">
+    <span><i class="lg lg-3g"></i>3 Gbps</span><span><i class="lg lg-1g"></i>1 Gbps</span><span><i class="lg lg-virtual"></i>virtual</span>
+    <span><i class="lg lg-tunnel"></i>encrypted tunnel</span><span><i class="lg lg-planned"></i>planned</span><span>🔒 0 inbound ports</span>
+  </div>
+  <script type="application/json" id="arch-data">{{ $a | jsonify | safeJS }}</script>
+  <details class="as-text">
+    <summary class="mono">architecture as text</summary>
+    <ul>
+      {{- range $a.nodes }}<li><b>{{ .label }}</b>: {{ .info }}</li>{{ end }}
+      {{- range $a.services }}<li><b>{{ .label }}</b> (on {{ .host }}): {{ .info }}</li>{{ end }}
+    </ul>
+  </details>
 </section>
 
 <section class="tile uptime" data-uptime>
@@ -29,8 +83,6 @@
   <ul class="incidents mono" data-incidents></ul>
 </section>
 
-<section class="tile">
-  <h2 class="mini mono">architecture</h2>
-  {{ partial "homelab-diagram.html" . }}
-</section>
+{{ $map := resources.Get "js/archmap.js" | minify | fingerprint }}
+<script src="{{ $map.RelPermalink }}" integrity="{{ $map.Data.Integrity }}" defer></script>
 {{ end }}

@@ -1,0 +1,235 @@
+{
+ "nodes": [
+  {
+   "id": "internet",
+   "x": 100,
+   "y": 80,
+   "kind": "edge",
+   "label": "internet",
+   "sub": "3 Gbps fibre",
+   "plain": "the highway into town",
+   "plainSub": "fast road in and out",
+   "info": "A 3 Gbps fibre line connects the house to the internet.",
+   "plainInfo": "The big road that connects our town to the rest of the world. Lots of lanes, so traffic moves fast."
+  },
+  {
+   "id": "router",
+   "x": 345,
+   "y": 80,
+   "kind": "edge",
+   "label": "router",
+   "sub": "0 inbound ports",
+   "plain": "the front gate",
+   "plainSub": "a guard who lets no one in",
+   "info": "The ISP router does NAT and has zero inbound ports forwarded. Nothing on the internet can start a connection into the lab.",
+   "plainInfo": "The gate to the property. The guard lets residents out, but strangers can't open it from the street. There is no door to knock on."
+  },
+  {
+   "id": "sw",
+   "x": 600,
+   "y": 80,
+   "kind": "edge",
+   "label": "sw-core",
+   "sub": "5-port managed switch",
+   "plain": "the hallway & mailroom",
+   "plainSub": "sends each letter to the right door",
+   "info": "A managed gigabit switch is the core of the private network: loop detection and broadcast-storm protection are on, it has a static address, and it's watched by the monitor.",
+   "plainInfo": "Inside the gate, the mailroom sorts every letter and walks it down the hallway to exactly the right apartment, and nowhere else."
+  },
+  {
+   "id": "remote",
+   "x": 100,
+   "y": 300,
+   "kind": "client",
+   "label": "your devices",
+   "sub": "phone · laptop · anywhere",
+   "plain": "you, away from home",
+   "plainSub": "with a private key card",
+   "info": "Phones and laptops reach the lab from anywhere over an encrypted WireGuard mesh, not through an open port.",
+   "plainInfo": "When you're away, you carry a key card that works on a private side entrance. The public street has no door at all."
+  },
+  {
+   "id": "node01",
+   "x": 360,
+   "y": 300,
+   "kind": "host",
+   "label": "node-01",
+   "sub": "Proxmox VE · primary",
+   "plain": "the main building",
+   "plainSub": "where everything lives",
+   "info": "Primary hypervisor running Proxmox VE: services run in isolated LXC containers, development in a KVM virtual machine. Snapshots before every change; nightly backups.",
+   "plainInfo": "One building split into separate apartments. Each service lives alone behind its own locked door, so a problem in one doesn't spread."
+  },
+  {
+   "id": "node02",
+   "x": 810,
+   "y": 300,
+   "kind": "host",
+   "label": "node-02",
+   "sub": "backup node · planned",
+   "plain": "the storage unit",
+   "plainSub": "copies kept somewhere else",
+   "info": "Dedicated backup node (ordered, being set up): Proxmox Backup Server receiving nightly, deduplicated, verified backups from node-01. Its only job is backups.",
+   "plainInfo": "A separate storage unit. Every night, copies of everything are moved here, so a disaster in the main building doesn't lose anything.",
+   "planned": true
+  }
+ ],
+ "services": [
+  {
+   "id": "net-vpn",
+   "host": "node01",
+   "tier": "net",
+   "role": "vpn",
+   "label": "net-vpn",
+   "desc": "zero-trust access",
+   "plain": "the key-card reader",
+   "plainDesc": "private side entrance",
+   "info": "Subnet router on a WireGuard-based mesh. Remote devices reach home services without any port open to the internet.",
+   "plainInfo": "The reader for your private key card. It's the only way in from outside, and it isn't on the street."
+  },
+  {
+   "id": "net-dns",
+   "host": "node01",
+   "tier": "net",
+   "role": "dns",
+   "label": "net-dns",
+   "desc": "ad-blocking DNS",
+   "plain": "the receptionist",
+   "plainDesc": "looks up addresses, refuses junk mail",
+   "info": "Resolves names for the whole house and the tailnet, filters ads and trackers, and forwards upstream over DNS-over-HTTPS with DNSSEC.",
+   "plainInfo": "When you ask for a website, the receptionist looks up where it lives, and quietly throws away the junk mail and trackers."
+  },
+  {
+   "id": "net-edge",
+   "host": "node01",
+   "tier": "net",
+   "role": "proxy",
+   "label": "net-edge",
+   "desc": "HTTPS + private CA",
+   "plain": "the concierge",
+   "plainSub": "",
+   "plainDesc": "checks ID at every door",
+   "info": "Reverse proxy terminating HTTPS for every internal service with certificates from a private certificate authority. Only answers the home network and tailnet.",
+   "plainInfo": "Every apartment door has a concierge checking ID, and every conversation is in a sealed envelope (encryption)."
+  },
+  {
+   "id": "ops-dash",
+   "host": "node01",
+   "tier": "ops",
+   "role": "dashboard",
+   "label": "ops-dash",
+   "desc": "dashboard",
+   "plain": "the lobby board",
+   "plainDesc": "shows what's on and off",
+   "info": "One dashboard with every service and a live up/down indicator, plus host CPU, memory and disk.",
+   "plainInfo": "The board in the lobby that shows which apartments have lights on."
+  },
+  {
+   "id": "ops-alert",
+   "host": "node01",
+   "tier": "ops",
+   "role": "notify",
+   "label": "ops-alert",
+   "desc": "alerts + ops bot",
+   "plain": "the alarm system",
+   "plainDesc": "calls me when something breaks",
+   "info": "Health checks every 5 minutes; a failure seen twice pages my phone, and so does the recovery. A chat bot answers status questions. It also feeds the live status on this page.",
+   "plainInfo": "An alarm that phones me if anything breaks, and again when it's fixed."
+  },
+  {
+   "id": "app-media",
+   "host": "node01",
+   "tier": "app",
+   "role": "media",
+   "label": "app-media",
+   "desc": "media server",
+   "plain": "the TV room",
+   "plainDesc": "films and shows for the house",
+   "info": "Self-hosted media server streaming to the TV and devices at home.",
+   "plainInfo": "A shared TV room with our own collection, no subscription needed."
+  },
+  {
+   "id": "app-files",
+   "host": "node01",
+   "tier": "app",
+   "role": "files",
+   "label": "app-files",
+   "desc": "files + Mac backups",
+   "plain": "the filing cabinet",
+   "plainDesc": "shared files and laptop backups",
+   "info": "Network file share for every device, and the Time Machine target for laptop backups.",
+   "plainInfo": "A shared filing cabinet, and the place laptops quietly copy themselves to."
+  },
+  {
+   "id": "dev-vm",
+   "host": "node01",
+   "tier": "dev",
+   "role": "dev-vm",
+   "label": "dev-vm",
+   "desc": "build & test sandbox",
+   "plain": "the workshop",
+   "plainDesc": "where new things get built",
+   "info": "A KVM virtual machine with Docker for building and breaking things before they go anywhere near the services.",
+   "plainInfo": "A workshop to build and test new things, separate from where people live."
+  },
+  {
+   "id": "ops-backup",
+   "host": "node02",
+   "tier": "ops",
+   "role": "",
+   "label": "ops-backup",
+   "desc": "Proxmox Backup Server",
+   "plain": "the archive",
+   "plainDesc": "nightly copies of everything",
+   "info": "Planned: deduplicated, verified nightly backups of every guest on node-01. The existing off-site encrypted copy continues alongside.",
+   "plainInfo": "Planned: the archive in the storage unit where tonight's copies are kept.",
+   "planned": true
+  }
+ ],
+ "links": [
+  {
+   "a": "internet",
+   "b": "router",
+   "speed": "3g",
+   "label": "3 Gbps",
+   "plain": "highway"
+  },
+  {
+   "a": "router",
+   "b": "sw",
+   "speed": "1g",
+   "label": "1 Gbps",
+   "plain": "driveway"
+  },
+  {
+   "a": "sw",
+   "b": "node01",
+   "speed": "1g",
+   "label": "1 Gbps",
+   "plain": "hallway"
+  },
+  {
+   "a": "sw",
+   "b": "node02",
+   "speed": "1g",
+   "label": "1 Gbps",
+   "plain": "hallway",
+   "planned": true
+  },
+  {
+   "a": "node01",
+   "b": "node02",
+   "speed": "backup",
+   "label": "nightly backups",
+   "plain": "nightly copies",
+   "planned": true
+  },
+  {
+   "a": "remote",
+   "b": "net-vpn",
+   "speed": "tunnel",
+   "label": "encrypted tunnel",
+   "plain": "key card"
+  }
+ ]
+}
