@@ -1,0 +1,15 @@
+# Ayush Verma
+
+> Ayush Verma is an infrastructure and DevOps engineer based in Toronto, Canada. He builds and runs fault-tolerant systems, works mostly in Bash and Python, and runs a production-style homelab on Proxmox. Outside work he is a keen cyclist.
+
+- Website: https://ayush.ca
+- Email: hi@ayush.ca
+- GitHub: https://github.com/Ayushverma8
+- LinkedIn: https://www.linkedin.com/in/ayushverma8/
+
+## Pages
+
+- [Homelab](https://ayush.ca/homelab/): live status, 90-day uptime and architecture of his homelab
+- [Projects](https://ayush.ca/projects/): infrastructure tools, this site, and hackathon wins (1st of 328 at the Unilever Datathon)
+- [Rides](https://ayush.ca/rides/): cycling statistics and the Canadian riding season
+- [Contact](https://ayush.ca/contact/): how to reach him

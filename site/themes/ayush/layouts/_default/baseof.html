@@ -3,9 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+  <title>{{ if .IsHome }}{{ site.Title }} · {{ site.Params.jobTitle }}, {{ site.Params.locality }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
   <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+  {{ partial "schema.html" . }}
+  <link rel="me" href="https://github.com/Ayushverma8">
+  <link rel="me" href="https://www.linkedin.com/in/ayushverma8/">
   <link rel="canonical" href="{{ .Permalink }}">
   {{- $title := cond .IsHome site.Title (printf "%s · %s" .Title site.Title) -}}
   {{- $desc := .Description | default site.Params.description -}}

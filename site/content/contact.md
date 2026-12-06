@@ -1,6 +1,6 @@
 ---
 title: "Contact"
-description: "How to reach Ayush: email, GitHub and LinkedIn."
+description: "Contact Ayush Verma, infrastructure and DevOps engineer in Toronto: email, GitHub and LinkedIn."
 layout: "contact"
 wide: true
 email: "hi@ayush.ca"

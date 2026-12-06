@@ -27,5 +27,10 @@ disableKinds = ["taxonomy", "term", "rss"]
     weight = 30
 
 [params]
-  description = "Ayush Verma: infrastructure, a homelab, and a lot of kilometres on the bike."
+  description = "Ayush Verma is an infrastructure and DevOps engineer in Toronto, Canada. Homelab, projects, cycling, and how to get in touch."
+  jobTitle = "Infrastructure & DevOps Engineer"
+  locality = "Toronto"
+  region = "Ontario"
+  country = "CA"
+  sameAs = ["https://github.com/Ayushverma8", "https://www.linkedin.com/in/ayushverma8/"]
   repo = "https://github.com/Ayushverma8/Portfolio"

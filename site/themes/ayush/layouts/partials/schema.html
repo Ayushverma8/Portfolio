@@ -1,0 +1,21 @@
+{{- /* Structured data so search engines and AI assistants know who this site is about. */ -}}
+{{- $p := site.Params -}}
+{{- $person := dict
+  "@type" "Person"
+  "@id" "https://ayush.ca/#person"
+  "name" "Ayush Verma"
+  "url" "https://ayush.ca/"
+  "image" ("og.png" | absURL)
+  "jobTitle" $p.jobTitle
+  "email" "mailto:hi@ayush.ca"
+  "address" (dict "@type" "PostalAddress" "addressLocality" $p.locality "addressRegion" $p.region "addressCountry" $p.country)
+  "knowsAbout" (slice "Infrastructure" "DevOps" "Linux" "Proxmox" "Cloudflare" "Terraform" "Python" "Homelabs")
+  "sameAs" $p.sameAs
+-}}
+{{- $graph := slice $person (dict "@type" "WebSite" "@id" "https://ayush.ca/#website" "url" "https://ayush.ca/" "name" site.Title "inLanguage" "en-CA" "publisher" (dict "@id" "https://ayush.ca/#person")) -}}
+{{- if .IsHome -}}
+  {{- $graph = $graph | append (dict "@type" "ProfilePage" "url" .Permalink "name" "Ayush Verma" "mainEntity" (dict "@id" "https://ayush.ca/#person")) -}}
+{{- else -}}
+  {{- $graph = $graph | append (dict "@type" "WebPage" "url" .Permalink "name" .Title "description" .Description "about" (dict "@id" "https://ayush.ca/#person") "isPartOf" (dict "@id" "https://ayush.ca/#website")) -}}
+{{- end -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>

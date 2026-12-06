@@ -1,6 +1,6 @@
 ---
 title: "Projects"
-description: "Things I've built: infrastructure, tools and hackathon wins."
+description: "Projects by Ayush Verma: infrastructure tools, this site, and hackathon wins."
 layout: "projects"
 wide: true
 featured:
