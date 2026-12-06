@@ -1,6 +1,7 @@
 ---
 title: "Rides"
 layout: "rides"
+wide: true
 description: "Kilometres, climbing and the Canadian riding season."
 ---
 

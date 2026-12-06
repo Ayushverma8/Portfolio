@@ -410,3 +410,21 @@ main > .tile { margin-bottom: 1rem; }
   .contact-grid .clock { grid-column: 1 / -1; }
 }
 @media (max-width: 34rem) { .contact-grid { grid-template-columns: 1fr; } }
+
+/* ===== Rides page ===== */
+.lead p { margin: 0; font-size: 1.08rem; line-height: 1.6; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1rem; }
+.kpi > span { font-size: 0.72rem; color: var(--accent-2); font-weight: 600; }
+.kpi b { display: block; font: 600 clamp(1.6rem, 3.2vw, 2.2rem)/1.15 var(--sans); letter-spacing: -0.02em; margin: 0.3rem 0 0.2rem; }
+.kpi small { font-size: 0.78rem; }
+.cal-year { font-size: 0.85rem; margin: 1.2rem 0 0.2rem; color: var(--accent-2); }
+.cal-year:first-of-type { margin-top: 0.4rem; }
+.two-up { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+.small-note { font-size: 0.85rem; margin: -0.4rem 0 0; }
+.tile .goal { margin-bottom: 1rem; }
+.tile .goal small { display: block; margin-top: 0.3rem; font-size: 0.7rem; }
+.sub { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 1.4rem 0 0.7rem; }
+@media (max-width: 52rem) {
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .two-up { grid-template-columns: 1fr; }
+}
