@@ -26,7 +26,7 @@ export async function onRequestGet({ env }) {
   for (let i = DAYS - 1; i >= 0; i--) {
     const d = dayOf(Date.now() - i * 86400000);
     const x = byDay.get(d);
-    if (d < first) { days.push({ d, pct: null }); continue; }            // before tracking began
+    if (!results.length || d < first) { days.push({ d, pct: null }); continue; } // before tracking began
     if (!x) { days.push({ d, pct: 0 }); continue; }                      // lab silent all day
     const expected = d === today || d === first ? Math.max(1, x.checks) : EXPECTED; // partial days: judge by checks received
     const coverage = Math.min(1, x.checks / expected);
