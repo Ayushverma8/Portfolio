@@ -4,7 +4,13 @@ import { onRequestGet, onRequestPost } from "./status.js";
 
 export default {
   async fetch(request, env) {
-    const { pathname } = new URL(request.url);
+    const url = new URL(request.url);
+    const { pathname } = url;
+    // One canonical host: www.ayush.ca -> ayush.ca (keeps path and query).
+    if (url.hostname === "www.ayush.ca") {
+      url.hostname = "ayush.ca";
+      return Response.redirect(url.toString(), 301);
+    }
     if (pathname === "/api/status") {
       if (!env.STATUS) {
         // Storage not bound yet: say "no data" instead of failing.
