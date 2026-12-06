@@ -55,8 +55,8 @@
   els.forEach(function (el) { io.observe(el); });
 })();
 
-// Live homelab status. Data is pushed by the lab to /api/status (a Cloudflare
-// Pages Function); this only reads it. Everything is written with textContent.
+// Live homelab status. Data is pushed by the lab to /api/status (handled by
+// the Worker); this only reads it. Everything is written with textContent.
 (function () {
   var tile = document.querySelector("[data-live]");
   if (!tile || !window.fetch) return;
@@ -124,8 +124,8 @@
     badge.textContent = "status unavailable";
   }
 
-  function load() {
-    if (document.visibilityState === "hidden") return;
+  function load(always) {
+    if (!always && document.visibilityState === "hidden") return;
     fetch("/api/status", { cache: "no-cache" })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
@@ -134,8 +134,11 @@
       })
       .catch(unavailable);
   }
-  load();
+  load(true);
   setInterval(load, 60000);
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible") load();
+  });
 })();
 
 // Contact page: copy address, local time in Toronto, cycling subject line.
