@@ -2,6 +2,7 @@
 // and strict security headers on every response.
 import { onRequestGet, onRequestPost } from "./status.js";
 import { onRequestGet as uptimeGet } from "./uptime.js";
+import { watchdog } from "./watchdog.js";
 
 const CSP = [
   "default-src 'none'",
@@ -74,8 +75,13 @@ export default {
   async fetch(request, env) {
     return secure(await route(request, env));
   },
-  // Nightly rebuild so build-time GitHub data stays fresh.
   async scheduled(event, env, ctx) {
-    if (env.DEPLOY_HOOK) ctx.waitUntil(fetch(env.DEPLOY_HOOK, { method: "POST" }));
+    // Nightly: rebuild so build-time GitHub data stays fresh.
+    if (event.cron === "17 9 * * *") {
+      if (env.DEPLOY_HOOK) ctx.waitUntil(fetch(env.DEPLOY_HOOK, { method: "POST" }));
+      return;
+    }
+    // Every 10 minutes: alert if the homelab goes silent.
+    ctx.waitUntil(watchdog(env));
   },
 };

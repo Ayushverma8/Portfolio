@@ -503,7 +503,7 @@ kbd { font: 0.72rem var(--mono); border: 1px solid var(--border); border-bottom-
 /* ===== Homelab v3: tiers + interactive map ===== */
 .tiers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8rem; margin-top: 1.2rem; }
 .tier h3 { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; margin: 0 0 0.5rem; }
-.tier-net { color: var(--link); } .tier-ops { color: var(--accent-2); } .tier-app { color: var(--accent); } .tier-dev { color: #b07fd6; }
+.tier-net { color: var(--link); } .tier-ops { color: var(--accent-2); } .tier-app { color: var(--accent); } .tier-dev { color: var(--violet); }
 .tier ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
 .tier li { display: grid; grid-template-columns: 10px 1fr; column-gap: 0.55rem; align-items: center; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 0.55rem 0.7rem; }
 .tier li i { grid-row: 1 / span 2; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); opacity: 0.5; }
@@ -579,3 +579,9 @@ svg.focus .ln:not(.hot), svg.focus .nd:not(.hot) { opacity: 0.18; }
   .cal-half { display: block; }
   .cal-half svg + svg { margin-top: 0.4rem; }
 }
+
+/* violet for the dev tier and backup link: AA contrast in both themes */
+:root { --violet: #6f3fa0; }
+:root[data-theme="dark"] { --violet: #c39be6; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --violet: #c39be6; } }
+.ln-backup { stroke: var(--violet); } .pk-backup { fill: var(--violet); }
