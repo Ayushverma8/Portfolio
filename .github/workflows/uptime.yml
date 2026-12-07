@@ -1,0 +1,40 @@
+name: uptime
+
+# Independent check from outside both Cloudflare and the homelab.
+# A failed run makes GitHub email the repo owner.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Site answers
+        run: |
+          for p in / /homelab/ /rides/ /projects/ /contact/; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 --retry 2 --retry-delay 5 "https://ayush.ca$p")
+            echo "$p -> $code"
+            [ "$code" = 200 ] || { echo "::error::ayush.ca$p returned $code"; exit 1; }
+          done
+      - name: TLS certificate has 14+ days left
+        run: |
+          end=$(echo | openssl s_client -connect ayush.ca:443 -servername ayush.ca 2>/dev/null | openssl x509 -noout -enddate | cut -d= -f2)
+          days=$(( ( $(date -d "$end" +%s) - $(date +%s) ) / 86400 ))
+          echo "certificate expires in $days days"
+          [ "$days" -ge 14 ] || { echo "::error::certificate expires in $days days"; exit 1; }
+      - name: Homelab is reporting (status under 20 minutes old)
+        run: |
+          at=$(curl -s --max-time 15 --retry 2 https://ayush.ca/api/status | python3 -c 'import sys,json; d=json.load(sys.stdin)["latest"]; print(d["at"] if d else 0)')
+          age=$(( ( $(date +%s%3N) - at ) / 60000 ))
+          echo "last homelab push: $age min ago"
+          [ "$age" -le 20 ] || { echo "::error::homelab silent for $age minutes"; exit 1; }
