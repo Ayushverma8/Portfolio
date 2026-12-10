@@ -141,6 +141,16 @@
   });
 })();
 
+// Email is stored reversed so scrapers reading the HTML don't find it.
+(function () {
+  document.querySelectorAll("[data-m]").forEach(function (el) {
+    var a = el.dataset.m.split("").reverse().join("");
+    if (el.hasAttribute("data-copy")) { el.dataset.copy = a; return; }
+    if (el.tagName === "A") el.href = "mailto:" + a;
+    if (!el.hasAttribute("data-m-keep")) el.textContent = (el.dataset.mPre || "") + a;
+  });
+})();
+
 // Contact page: copy address, local time in Toronto, cycling subject line.
 (function () {
   var copy = document.querySelector("[data-copy]");

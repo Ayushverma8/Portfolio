@@ -1,5 +1,4 @@
 {{ define "main" }}
-{{- $email := .Params.email -}}
 <header class="page-hero">
   <span class="tile-label mono">~/contact</span>
   <h1>Say hi.</h1>
@@ -9,12 +8,12 @@
 <section class="tile mailcard">
   <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mono">mail</span></div>
   <div class="term-body mono">
-    <p><span class="muted">$</span> mail <b class="addr">{{ $email }}</b></p>
+    <p><span class="muted">$</span> mail <b class="addr" data-m="ac.hsuya@ih">hi [at] ayush [dot] ca</b></p>
     <p class="muted">Subject: <span class="type" data-type='{{ .Params.reasons | jsonify }}'>{{ index .Params.reasons 0 }}</span><span class="cursor" aria-hidden="true"></span></p>
   </div>
   <div class="mail-actions">
-    <a class="btn btn-primary mono" href="mailto:{{ $email }}">open mail app →</a>
-    <button class="btn mono" type="button" data-copy="{{ $email }}">copy address</button>
+    <a class="btn btn-primary mono" href="/contact/" data-m="ac.hsuya@ih" data-m-keep>open mail app →</a>
+    <button class="btn mono" type="button" data-copy data-m="ac.hsuya@ih">copy address</button>
   </div>
 </section>
 

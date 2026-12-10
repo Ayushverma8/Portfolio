@@ -3,7 +3,6 @@ title: "Contact"
 description: "Contact Ayush Verma, infrastructure and DevOps engineer in Toronto: email, GitHub and LinkedIn."
 layout: "contact"
 wide: true
-email: "hi@ayush.ca"
 reasons: ["infrastructure & devops roles", "homelab questions", "a ride around Toronto", "feedback on this site"]
 links:
   - { label: "github",   handle: "Ayushverma8", url: "https://github.com/Ayushverma8", note: "code, old projects, and this site's source" }

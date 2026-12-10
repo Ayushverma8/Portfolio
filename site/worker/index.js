@@ -43,10 +43,21 @@ Preferred-Languages: en
 Canonical: https://ayush.ca/.well-known/security.txt
 `;
 
+const MTA_STS = `version: STSv1
+mode: enforce
+mx: *.mx.cloudflare.net
+max_age: 604800
+`;
+
 async function route(request, env) {
   const url = new URL(request.url);
   if (url.pathname === "/.well-known/security.txt" || url.pathname === "/security.txt") {
     return new Response(SECURITY_TXT, { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=86400" } });
+  }
+  // MTA-STS: senders must deliver to my MX over verified TLS.
+  if (url.hostname === "mta-sts.ayush.ca") {
+    if (url.pathname !== "/.well-known/mta-sts.txt") return new Response("not found", { status: 404 });
+    return new Response(MTA_STS, { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=86400" } });
   }
   // One canonical host: www.ayush.ca -> ayush.ca (keeps path and query).
   if (url.hostname === "www.ayush.ca") {
