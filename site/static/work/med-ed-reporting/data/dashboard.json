@@ -1901,7 +1901,7 @@
    "detail": ""
   },
   {
-   "check": "Standardised unit scores have mean 80 within each unit",
+   "check": "Standardized unit scores have mean 80 within each unit",
    "passed": true,
    "detail": ""
   },
@@ -1945,12 +1945,12 @@
    },
    {
     "source": "duty_hours_reports.csv",
-    "rule": "campus: standardised spelling",
+    "rule": "campus: standardized spelling",
     "rows": 1
    },
    {
     "source": "eval_clerkship_disciplines.csv",
-    "rule": "campus: standardised spelling",
+    "rule": "campus: standardized spelling",
     "rows": 167
    },
    {
@@ -2020,7 +2020,7 @@
    },
    {
     "source": "eval_lic_feedback.csv",
-    "rule": "campus: standardised spelling",
+    "rule": "campus: standardized spelling",
     "rows": 16
    },
    {
@@ -2040,7 +2040,7 @@
    },
    {
     "source": "lms_unit_exam_scores.csv",
-    "rule": "campus: standardised spelling",
+    "rule": "campus: standardized spelling",
     "rows": 217
    },
    {
@@ -2075,7 +2075,7 @@
    },
    {
     "source": "osce_fall_2026.csv",
-    "rule": "campus: standardised spelling",
+    "rule": "campus: standardized spelling",
     "rows": 315
    },
    {
@@ -2100,12 +2100,12 @@
    },
    {
     "source": "research_awards_db.csv",
-    "rule": "fiscal year: '2023/2024' style standardised",
+    "rule": "fiscal year: '2023/2024' style standardized",
     "rows": 669
    },
    {
     "source": "research_awards_db.csv",
-    "rule": "fiscal year: 'FY2024' style standardised",
+    "rule": "fiscal year: 'FY2024' style standardized",
     "rows": 675
    },
    {
@@ -2115,7 +2115,7 @@
    },
    {
     "source": "sis_enrolment.csv",
-    "rule": "campus: standardised spelling",
+    "rule": "campus: standardized spelling",
     "rows": 188
    },
    {
@@ -2125,7 +2125,7 @@
    },
    {
     "source": "sis_enrolment.csv",
-    "rule": "program year: standardised label",
+    "rule": "program year: standardized label",
     "rows": 130
    },
    {
@@ -2145,12 +2145,12 @@
    },
    {
     "source": "survey_learning_environment.csv",
-    "rule": "campus: standardised spelling",
+    "rule": "campus: standardized spelling",
     "rows": 127
    },
    {
     "source": "survey_learning_environment.csv",
-    "rule": "survey: standardised Likert code or case",
+    "rule": "survey: standardized Likert code or case",
     "rows": 176
    }
   ],
@@ -2311,7 +2311,7 @@
     "Evaluation system"
    ],
    "supports": "CACMS 9.9; promotion regulations",
-   "refresh": "Automated, pseudonymised",
+   "refresh": "Automated, pseudonymized",
    "in_sample": true
   },
   {

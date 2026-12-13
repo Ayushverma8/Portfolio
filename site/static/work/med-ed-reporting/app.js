@@ -339,7 +339,7 @@ function method(D) {
     { h: "Rows used", k: "rows_out", num: true }], D.quality.sources, "compact");
 }
 
-fetch("data/dashboard.json?v=18be3b4483")
+fetch("data/dashboard.json?v=42f340b237")
   .then((r) => r.json())
   .then((D) => {
     kpis(D); flow(D); accreditation(D); progress(D); environment(D); operations(D); inventory(D); method(D);
