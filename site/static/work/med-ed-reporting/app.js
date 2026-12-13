@@ -148,7 +148,7 @@ function accreditation(D) {
 
   $("elements").innerHTML += table(
     [{ h: "Element", k: "element" }, { h: "What it requires", k: "title" }, { h: "This month's measure", k: "measure" },
-     { h: "Status", f: (r) => pill(r.status) }, { h: "", f: (r) => (r.follow_up ? '<span class="tag">follow-up item</span>' : "") }],
+     { h: "Status", f: (r) => pill(r.status) }],
     D.elements);
 
   // 8.6
@@ -339,7 +339,7 @@ function method(D) {
     { h: "Rows used", k: "rows_out", num: true }], D.quality.sources, "compact");
 }
 
-fetch("data/dashboard.json?v=8cc7ffa91f")
+fetch("data/dashboard.json?v=18be3b4483")
   .then((r) => r.json())
   .then((D) => {
     kpis(D); flow(D); accreditation(D); progress(D); environment(D); operations(D); inventory(D); method(D);
