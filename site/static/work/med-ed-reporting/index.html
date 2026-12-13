@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Medical education reporting: a working sample · Ayush Verma</title>
+  <meta name="description" content="A working sample of an extract, clean, link and report pipeline for a three-campus MD program, built on synthetic data.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=8cc7ffa91f">
+  <script src="app.js?v=8cc7ffa91f" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="/">ayush.ca</a>
+    <nav aria-label="Sections">
+      <a href="#accreditation">Accreditation</a>
+      <a href="#progress">Learner progress</a>
+      <a href="#operations">Operations</a>
+      <a href="#inventory">Report inventory</a>
+      <a href="#method">Method</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">Work sample · December 2026</p>
+  <h1>Medical education reporting, end to end</h1>
+  <p class="lead">A working pipeline that pulls data out of the systems a three-campus MD program runs on, cleans it, links it on the student number, and produces the reports that leadership, accreditation working groups, the Progress Committee and external partners ask for.</p>
+  <p class="synthetic" role="note"><strong>All data on this page is synthetic.</strong> No real learner, grade, award or physician is described. The campuses are called Urban, Regional and New, and their sizes follow the public shape of a Maritime program (a new campus whose first class started in 2025 and whose clerkship begins in 2027). National benchmarks are real and cited.</p>
+  <div class="kpis" id="kpis" aria-live="polite"></div>
+</section>
+
+<section class="panel" aria-labelledby="h-flow">
+  <h2 id="h-flow">How the data flows</h2>
+  <div class="flow" id="flow"></div>
+  <p class="muted small">Python standard library and SQLite only, so it runs on any Faculty laptop without installing anything. Re-running it with next month's extracts refreshes every report on this page.</p>
+</section>
+
+<section id="accreditation" aria-labelledby="h-acc">
+  <h2 id="h-acc">Accreditation follow-up monitor</h2>
+  <p class="lead-s">Public Faculty reports describe a CACMS progress report due in spring 2027 and a limited visit in fall 2027, with working groups on elements 8.6, 8.7, 8.8 and 9.7. These are the measures I would track for each, refreshed monthly, by campus and clerkship model.<sup><a href="#src-aad">1</a></sup></p>
+  <div class="dates" id="dates"></div>
+  <div class="table-wrap"><table class="elements" id="elements"><caption class="sr">Element status</caption></table></div>
+  <p class="muted small">Status uses my own thresholds, shown under each chart. It is an internal monitoring signal, not a CACMS rating. Element wording follows the CACMS Standards and Elements effective July 1, 2027.<sup><a href="#src-cacms">2</a></sup></p>
+
+  <div class="grid2">
+    <article class="card" id="c86"></article>
+    <article class="card" id="c97"></article>
+    <article class="card" id="c98"></article>
+    <article class="card" id="c88"></article>
+  </div>
+  <article class="card wide" id="c87"></article>
+</section>
+
+<section id="progress" aria-labelledby="h-prog">
+  <h2 id="h-prog">Progress Committee preparation list</h2>
+  <p class="lead-s">One list per meeting, built from every system at once: failed or deferred unit exams (a pass needs a standardized score of 65 and a raw score of 50%), incomplete encounter logs, final-assessment concerns, EPA ratings below expectations, and clerks with no EPA observed in four weeks.<sup><a href="#src-ppa">3</a></sup> Learners appear only as keyed pseudonyms.</p>
+  <div id="prog"></div>
+</section>
+
+<section id="environment" aria-labelledby="h-env">
+  <h2 id="h-env">Learning environment</h2>
+  <p class="lead-s">An anonymous survey, never linked to learner records, with groups under 10 respondents suppressed. National figures are from the 2025 AFMC Graduation Questionnaire.<sup><a href="#src-gq">4</a></sup></p>
+  <div id="env"></div>
+</section>
+
+<section id="operations" aria-labelledby="h-ops">
+  <h2 id="h-ops">Operations and Policy reporting</h2>
+  <div class="grid2">
+    <article class="card" id="cres"></article>
+    <article class="card" id="crec"></article>
+    <article class="card" id="cgrad"></article>
+    <article class="card" id="cprac"></article>
+  </div>
+</section>
+
+<section id="inventory" aria-labelledby="h-inv">
+  <h2 id="h-inv">Report inventory</h2>
+  <p class="lead-s">Every report gets an owner, an audience, a schedule, its sources and the standard it supports, so nothing is rebuilt by hand and nothing is produced for no one.</p>
+  <div class="table-wrap"><table id="inv"><caption class="sr">Report inventory</caption></table></div>
+</section>
+
+<section id="method" aria-labelledby="h-method">
+  <h2 id="h-method">Method, data quality and privacy</h2>
+  <div class="grid2">
+    <article class="card">
+      <h3>What the pipeline fixed</h3>
+      <p class="muted small">Every change is counted, so a number on any report can be traced back to its source rows.</p>
+      <div class="table-wrap"><table id="fixes"><caption class="sr">Data quality log</caption></table></div>
+    </article>
+    <article class="card">
+      <h3>Checks run on every refresh</h3>
+      <ul class="checks" id="checks"></ul>
+      <h3>Privacy by design</h3>
+      <ul class="plain">
+        <li>Student numbers never leave the pipeline. Reports carry a keyed hash, and the key is kept outside the code.</li>
+        <li>The learning-environment survey has no learner identifier and is never joined to records.</li>
+        <li>Survey results, and any report that leaves the program, show no figure for fewer than 10 people, following the AFMC reporting rule. Internal operational trackers (feedback, grades, logs) show small groups with their counts, because the people acting on them need every case.</li>
+        <li>Fields about Indigenous or Black learners would sit outside routine reports and follow the Faculty's data stewardship policy for those learners, which public reports say is in development.<sup><a href="#src-aad">1</a></sup></li>
+      </ul>
+    </article>
+  </div>
+  <article class="card">
+    <h3>Sources in, rows out</h3>
+    <div class="table-wrap"><table id="sources"><caption class="sr">Sources</caption></table></div>
+    <p class="muted small">Column names imitate the shape of real exports (a student information system, an evaluation and logging system, an LMS gradebook, an OSCE spreadsheet, a survey tool, a research awards database, a finance ledger and practice registers). They are not any vendor's actual schema.</p>
+  </article>
+  <article class="card">
+    <h3>Get the code and outputs</h3>
+    <ul class="plain">
+      <li><a href="downloads/med-ed-reporting-sample.zip">Pipeline, synthetic sources and outputs (zip)</a>: run <code>python3 generate_sources.py</code> then <code>python3 pipeline/build.py</code>.</li>
+      <li><a href="downloads/outputs.zip">Tidy CSV extracts</a>: open directly in Excel or Tableau.</li>
+      <li><a href="data/dashboard.json">dashboard.json</a>: everything on this page, as data.</li>
+    </ul>
+  </article>
+</section>
+
+<section id="refs" aria-labelledby="h-refs">
+  <h2 id="h-refs">Public sources</h2>
+  <ol class="refs">
+    <li id="src-aad">Dalhousie Faculty of Medicine, <a href="https://cdn.dal.ca/content/dam/dalhousie/pdf/faculty/medicine/07.0_2026_AssocAsstDeans_AnnualRpts_FINAL.pdf">Associate and Assistant Deans' Annual Reports 2025/26</a>, and <a href="https://cdn.dal.ca/content/dam/dalhousie/pdf/faculty/medicine/Dean%27s_Report_2026_Annual_Faculty%20Meeting_Final.pdf">Dean's Report 2026</a>.</li>
+    <li id="src-cacms">CACMS, <a href="https://cacms-cafmc.ca/wp-content/uploads/2026/03/CACMS-Standards-and-Elements-AY-2027-2028_FINAL.pdf">Standards and Elements, effective July 1, 2027</a> (published March 2026).</li>
+    <li id="src-ppa">Dalhousie UGME, <a href="https://cdn.dal.ca/content/dam/dalhousie/pdf/faculty/medicine/departments/core-units/undergrad/Progress,%20Promotion,Appeal.pdf">Progress, Promotion and Appeal Regulations</a>; <a href="https://cdn.dal.ca/content/dam/dalhousie/pdf/faculty/medicine/departments/core-units/undergrad/Assessment%20Procedural%20Document%20NL%20Sept%2029%202025%20(3).pdf">Assessment Procedural Document</a>; <a href="https://cdn.dal.ca/content/dam/dalhousie/pdf/faculty/medicine/departments/core-units/undergrad/EPA%20Framework%20and%20Milestones%20Information%20Updated.pdf">EPA Framework</a>.</li>
+    <li id="src-gq">AFMC, <a href="https://www.afmc.ca/wp-content/uploads/2025/08/GQ_2025_EN.pdf">Graduation Questionnaire National Report 2025</a>.</li>
+    <li id="src-nsh">Nova Scotia Health, <a href="https://www.nshealth.ca/news-and-notices/nova-scotia-records-impressive-year-over-year-success-physician-recruitment">physician recruitment results, FY2025-26</a> (June 4, 2026).</li>
+    <li id="src-sp">Dalhousie Faculty of Medicine, <a href="https://cdn.dal.ca/content/dam/dalhousie/pdf/faculty/medicine/Strategic_Plan_Progress_Report.pdf">Strategic Plan Progress Report</a>.</li>
+    <li id="src-carms">CaRMS, <a href="https://www.carms.ca/pdfs/2026-R-1-match-data-overview.pdf">2026 R-1 match data overview</a>.</li>
+  </ol>
+</section>
+</main>
+
+<footer class="wrap foot">
+  <p>Built by <a href="/">Ayush Verma</a>. Synthetic data throughout. Not affiliated with or endorsed by any university.</p>
+</footer>
+<noscript><p class="wrap">The charts on this page need JavaScript. Everything shown is also in <a href="data/dashboard.json">dashboard.json</a>.</p></noscript>
+</body>
+</html>
