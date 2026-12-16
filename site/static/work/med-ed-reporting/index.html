@@ -7,8 +7,8 @@
   <title>Medical education reporting: a working sample · Ayush Verma</title>
   <meta name="description" content="A working sample of an extract, clean, link and report pipeline for a three-campus MD program, built on synthetic data.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=42f340b237">
-  <script src="app.js?v=42f340b237" defer></script>
+  <link rel="stylesheet" href="style.css?v=ca6d4bcdac">
+  <script src="app.js?v=ca6d4bcdac" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -31,22 +31,22 @@
   <p class="eyebrow">Work sample · December 2026</p>
   <h1>Medical education reporting, end to end</h1>
   <p class="lead">A working pipeline that pulls data out of the systems a three-campus MD program runs on, cleans it, links it on the student number, and produces the reports that leadership, accreditation working groups, the Progress Committee and external partners ask for.</p>
-  <p class="synthetic" role="note"><strong>All data on this page is synthetic.</strong> No real learner, grade, award or physician is described. The campuses are called Urban, Regional and New, and their sizes follow the public shape of a Maritime program (a new campus whose first class started in 2025 and whose clerkship begins in 2027). National benchmarks are real and cited.</p>
+  <p class="synthetic" role="note"><strong>All data on this page is synthetic.</strong> No real learner, grade, award or physician is described. The campuses are called Urban, Regional and New: a large campus, a mid-size campus, and a new campus with no clerks yet. National benchmarks are real and cited.</p>
   <div class="kpis" id="kpis" aria-live="polite"></div>
 </section>
 
 <section class="panel" aria-labelledby="h-flow">
   <h2 id="h-flow">How the data flows</h2>
   <div class="flow" id="flow"></div>
-  <p class="muted small">Python standard library and SQLite only, so it runs on any Faculty laptop without installing anything. Re-running it with next month's extracts refreshes every report on this page.</p>
+  <p class="muted small">Python standard library and SQLite only, so it runs on any laptop without installing anything. Re-running it with next month's extracts refreshes every report on this page.</p>
 </section>
 
 <section id="accreditation" aria-labelledby="h-acc">
   <h2 id="h-acc">Accreditation follow-up monitor</h2>
-  <p class="lead-s">Public Faculty reports describe a CACMS progress report due in spring 2027 and a limited visit in fall 2027 that will also include the newest campus. Clerkship monitoring and comparability across campuses are natural areas to measure closely in that window. These are the indicators I would track, refreshed monthly, by campus and clerkship model.<sup><a href="#src-aad">1</a></sup></p>
+  <p class="lead-s">Between full accreditation visits, programs often owe a progress report and a limited visit. The questions that come up are about clerkship monitoring and comparability across campuses. These are the indicators I would track, refreshed monthly, by campus and clerkship model.</p>
   <div class="dates" id="dates"></div>
   <div class="table-wrap"><table class="elements" id="elements"><caption class="sr">Element status</caption></table></div>
-  <p class="muted small">Status uses my own thresholds, shown under each chart. It is an internal monitoring signal, not a CACMS rating. Element wording follows the CACMS Standards and Elements effective July 1, 2027.<sup><a href="#src-cacms">2</a></sup></p>
+  <p class="muted small">Status uses my own thresholds, shown under each chart. It is an internal monitoring signal, not a CACMS rating. Element wording follows the current CACMS Standards and Elements.<sup><a href="#src-cacms">1</a></sup></p>
 
   <div class="grid2">
     <article class="card" id="c86"></article>
@@ -59,13 +59,13 @@
 
 <section id="progress" aria-labelledby="h-prog">
   <h2 id="h-prog">Progress Committee preparation list</h2>
-  <p class="lead-s">One list per meeting, built from every system at once: failed or deferred unit exams (a pass needs a standardized score of 65 and a raw score of 50%), incomplete encounter logs, final-assessment concerns, EPA ratings below expectations, and clerks with no EPA observed in four weeks.<sup><a href="#src-ppa">3</a></sup> Learners appear only as keyed pseudonyms.</p>
+  <p class="lead-s">One list per meeting, built from every system at once: failed or deferred unit exams (a configurable pass rule on standardized and raw scores), incomplete encounter logs, final-assessment concerns, EPA ratings below expectations, and clerks with no EPA observed in four weeks. Learners appear only as keyed pseudonyms.</p>
   <div id="prog"></div>
 </section>
 
 <section id="environment" aria-labelledby="h-env">
   <h2 id="h-env">Learning environment</h2>
-  <p class="lead-s">An anonymous survey, never linked to learner records, with groups under 10 respondents suppressed. National figures are from the 2025 AFMC Graduation Questionnaire.<sup><a href="#src-gq">4</a></sup></p>
+  <p class="lead-s">An anonymous survey, never linked to learner records, with groups under 10 respondents suppressed. National figures are from the 2025 AFMC Graduation Questionnaire.<sup><a href="#src-gq">2</a></sup></p>
   <div id="env"></div>
 </section>
 
@@ -101,7 +101,7 @@
         <li>Student numbers never leave the pipeline. Reports carry a keyed hash, and the key is kept outside the code.</li>
         <li>The learning-environment survey has no learner identifier and is never joined to records.</li>
         <li>Survey results, and any report that leaves the program, show no figure for fewer than 10 people, following the AFMC reporting rule. Internal operational trackers (feedback, grades, logs) show small groups with their counts, because the people acting on them need every case.</li>
-        <li>Fields about Indigenous or Black learners would sit outside routine reports and follow the Faculty's data stewardship policy for those learners, which public reports say is in development.<sup><a href="#src-aad">1</a></sup></li>
+        <li>Fields about Indigenous or Black learners would sit outside routine reports and follow the institution's data stewardship rules for those learners.</li>
       </ul>
     </article>
   </div>
@@ -123,12 +123,8 @@
 <section id="refs" aria-labelledby="h-refs">
   <h2 id="h-refs">Public sources</h2>
   <ol class="refs">
-    <li id="src-aad">Dalhousie Faculty of Medicine, <a href="https://cdn.dal.ca/content/dam/dalhousie/pdf/faculty/medicine/07.0_2026_AssocAsstDeans_AnnualRpts_FINAL.pdf">Associate and Assistant Deans' Annual Reports 2025/26</a>, and <a href="https://cdn.dal.ca/content/dam/dalhousie/pdf/faculty/medicine/Dean%27s_Report_2026_Annual_Faculty%20Meeting_Final.pdf">Dean's Report 2026</a>.</li>
-    <li id="src-cacms">CACMS, <a href="https://cacms-cafmc.ca/wp-content/uploads/2026/03/CACMS-Standards-and-Elements-AY-2027-2028_FINAL.pdf">Standards and Elements, effective July 1, 2027</a> (published March 2026).</li>
-    <li id="src-ppa">Dalhousie UGME, <a href="https://cdn.dal.ca/content/dam/dalhousie/pdf/faculty/medicine/departments/core-units/undergrad/Progress,%20Promotion,Appeal.pdf">Progress, Promotion and Appeal Regulations</a>; <a href="https://cdn.dal.ca/content/dam/dalhousie/pdf/faculty/medicine/departments/core-units/undergrad/Assessment%20Procedural%20Document%20NL%20Sept%2029%202025%20(3).pdf">Assessment Procedural Document</a>; <a href="https://cdn.dal.ca/content/dam/dalhousie/pdf/faculty/medicine/departments/core-units/undergrad/EPA%20Framework%20and%20Milestones%20Information%20Updated.pdf">EPA Framework</a>.</li>
+    <li id="src-cacms">CACMS, <a href="https://cacms-cafmc.ca/wp-content/uploads/2026/03/CACMS-Standards-and-Elements-AY-2027-2028_FINAL.pdf">Standards and Elements, effective July 1, 2027</a>.</li>
     <li id="src-gq">AFMC, <a href="https://www.afmc.ca/wp-content/uploads/2025/08/GQ_2025_EN.pdf">Graduation Questionnaire National Report 2025</a>.</li>
-    <li id="src-nsh">Nova Scotia Health, <a href="https://www.nshealth.ca/news-and-notices/nova-scotia-records-impressive-year-over-year-success-physician-recruitment">physician recruitment results, FY2025-26</a> (June 4, 2026).</li>
-    <li id="src-sp">Dalhousie Faculty of Medicine, <a href="https://cdn.dal.ca/content/dam/dalhousie/pdf/faculty/medicine/Strategic_Plan_Progress_Report.pdf">Strategic Plan Progress Report</a>.</li>
     <li id="src-carms">CaRMS, <a href="https://www.carms.ca/pdfs/2026-R-1-match-data-overview.pdf">2026 R-1 match data overview</a>.</li>
   </ol>
 </section>

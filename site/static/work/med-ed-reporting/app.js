@@ -141,9 +141,9 @@ function flow(D) {
 function accreditation(D) {
   $("dates").innerHTML = [
     ["Data as of", new Date(D.as_of + "T12:00").toLocaleDateString("en-CA", { dateStyle: "long" })],
-    ["Progress report to CACMS", "Spring 2027"],
-    ["Limited site visit", "Fall 2027"],
-    ["New campus clerkship begins", "September 2027"],
+    ["Refreshed", "Monthly"],
+    ["Campuses", "Urban, Regional, New"],
+    ["Clerkship models", "Block and longitudinal"],
   ].map(([a, b]) => `<div class="date"><span class="muted small">${a}</span><br><b>${b}</b></div>`).join("");
 
   $("elements").innerHTML += table(
@@ -195,7 +195,7 @@ function accreditation(D) {
   hs += `<line class="target" x1="${40 + 6 * (bw + 3) - 2}" x2="${40 + 6 * (bw + 3) - 2}" y1="20" y2="152"/><text class="lbl" x="${40 + 6 * (bw + 3) + 2}" y="28">six weeks</text>`;
   hs += `<text class="lbl" x="270" y="184" text-anchor="middle">weeks from rotation end to grade release</text></svg>`;
   $("c98").innerHTML = `<h3><span class="el">9.8</span>Timely summative assessment ${pill(g.status)}</h3>
-    <p class="why">All summative results within six weeks of the end of each required experience. The program's own standard is 15 working days.</p>
+    <p class="why">All summative results within six weeks of the end of each required experience. This sample also tracks a stricter internal standard of 15 working days.</p>
     ${hs}
     <p><strong>${num(g.within_42d, 1)}%</strong> released within six weeks · <strong>${num(g.within_15wd, 1)}%</strong> within 15 working days · <strong>${g.overdue}</strong> still unreleased after six weeks · <strong>${g.at_risk}</strong> due within two weeks</p>
     ${table([{ h: "Discipline", k: "discipline" }, { h: "Released", k: "released", num: true }, { h: "≤15 working days", f: (r) => pc(r.within_15wd), num: true },
@@ -300,7 +300,7 @@ function operations(D) {
   const G = D.grad;
   const hmax = Math.max(...G.phd_hist.map((h) => h.n));
   $("cgrad").innerHTML = `<h3>Graduate student funding against the PhD stipend target</h3>
-    <p class="why">The Faculty's strategic plan progress report sets a target of $40,000 a year for PhD stipends.<sup><a href="#src-sp">6</a></sup> This tracks how many students are there yet, and from which sources.</p>
+    <p class="why">How many PhD students reach a $40,000 stipend target (one setting, easy to change), and which sources fund them.</p>
     <div class="kpis"><div class="kpi"><b>${num(G.phd_at_target, 1)}%</b><span>of ${G.phd} PhD students at or above $40k</span></div>
       <div class="kpi"><b>$${num(G.phd_median)}</b><span>median PhD funding</span></div>
       <div class="kpi"><b>$${num(G.msc_median)}</b><span>median MSc funding (${G.msc} students)</span></div></div>
@@ -320,7 +320,7 @@ function operations(D) {
     ${table([{ h: "Campus", f: (r) => CAMPUS[r.campus] }, { h: "Graduates", k: "n", num: true }, { h: "Maritimes", f: (r) => pc(r.maritimes), num: true },
              { h: "NS", f: (r) => pc(r.NS), num: true }, { h: "NB", f: (r) => pc(r.NB), num: true }], P.by_campus, "compact")}
     <p class="small">Rural share among graduates practising in the Maritimes: ${P.by_year.map((r) => `${r.grad_year} ${num(r.rural_share, 0)}%`).join(" · ")}.</p>
-    <p class="rule">Context, not a like-for-like comparison: Nova Scotia Health reports that in FY2025-26, ${pb.nsh_fm_retained.value}% of the Faculty's family medicine residency graduates and ${pb.nsh_other_retained.value}% of other specialty graduates were retained in Nova Scotia.<sup><a href="#src-nsh">5</a></sup> That counts residency graduates in their first year, while this report follows MD graduates by class. "Graduate students" in a request needs pinning down first: MSc and PhD students, MD graduates, or residency graduates.</p>`;
+    <p class="rule">Retention needs one agreed definition before any number goes out: MD or residency graduates, measured how long after training, and whether locums count. A request about "graduate students" needs the same pinning down: MSc and PhD students, MD graduates, or residency graduates.</p>`;
 }
 
 function inventory(D) {
@@ -339,7 +339,7 @@ function method(D) {
     { h: "Rows used", k: "rows_out", num: true }], D.quality.sources, "compact");
 }
 
-fetch("data/dashboard.json?v=42f340b237")
+fetch("data/dashboard.json?v=ca6d4bcdac")
   .then((r) => r.json())
   .then((D) => {
     kpis(D); flow(D); accreditation(D); progress(D); environment(D); operations(D); inventory(D); method(D);

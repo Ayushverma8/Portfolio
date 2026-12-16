@@ -30,14 +30,6 @@
   "carms_cmg_match": {
    "value": 92.8,
    "source": "CaRMS 2026 R-1 first iteration, all current-year Canadian graduates"
-  },
-  "nsh_fm_retained": {
-   "value": 52.0,
-   "source": "Nova Scotia Health, FY2025-26: family medicine residency graduates retained in NS"
-  },
-  "nsh_other_retained": {
-   "value": 39.0,
-   "source": "Nova Scotia Health, FY2025-26: other specialty residency graduates retained in NS"
   }
  },
  "enrolment": [
@@ -2374,7 +2366,7 @@
    "sources": [
     "Graduate funding records"
    ],
-   "supports": "Strategic plan: PhD stipend target",
+   "supports": "Graduate funding target",
    "refresh": "Automated",
    "in_sample": true
   },
@@ -2387,7 +2379,7 @@
     "College registers",
     "Post-MD census data"
    ],
-   "supports": "Strategic plan: Maritime role; social accountability (CACMS 1.1.1)",
+   "supports": "Regional retention; social accountability (CACMS 1.1.1)",
    "refresh": "Semi-automated (register extracts once a year)",
    "in_sample": true
   },
@@ -2406,6 +2398,6 @@
    "in_sample": false
   }
  ],
- "runtime_seconds": 0.08,
+ "runtime_seconds": 0.15,
  "rows_processed": 11254
 }
