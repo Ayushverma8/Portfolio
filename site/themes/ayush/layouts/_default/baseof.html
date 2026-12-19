@@ -7,12 +7,20 @@
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
   <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
   {{ partial "schema.html" . }}
-  <link rel="me" href="https://github.com/Ayushverma8">
-  <link rel="me" href="https://www.linkedin.com/in/ayushverma8/">
+  {{- range site.Params.sameAs }}
+  <link rel="me" href="{{ . }}">
+  {{- end }}
+  {{- if or .Params.noindex (eq .Kind "404") }}
+  <meta name="robots" content="noindex">
+  {{- else }}
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="{{ .Permalink }}">
+  {{- end }}
+  <meta name="author" content="Ayush Verma">
   {{- $title := cond .IsHome site.Title (printf "%s · %s" .Title site.Title) -}}
   {{- $desc := .Description | default site.Params.description -}}
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="{{ cond .IsHome "profile" "website" }}">
+  <meta property="og:locale" content="en_CA">
   <meta property="og:site_name" content="{{ site.Title }}">
   <meta property="og:title" content="{{ $title }}">
   <meta property="og:description" content="{{ $desc }}">

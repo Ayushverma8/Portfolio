@@ -1,4 +1,5 @@
 ---
+lastmod: "2026-12-10"
 title: "Contact"
 description: "Contact Ayush Verma, infrastructure and DevOps engineer in Toronto: email, GitHub and LinkedIn."
 layout: "contact"

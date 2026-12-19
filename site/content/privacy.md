@@ -1,4 +1,5 @@
 ---
+lastmod: "2026-12-10"
 title: "Privacy"
 description: "ayush.ca sets no cookies and doesn't track you. Here is exactly what is and isn't collected."
 ---

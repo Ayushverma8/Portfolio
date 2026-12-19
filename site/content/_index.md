@@ -1,4 +1,5 @@
 ---
+lastmod: "2026-12-05"
 title: "Ayush Verma"
 wide: true
 tagline: "infrastructure on weekdays, trails on weekends"
