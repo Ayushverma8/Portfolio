@@ -41,7 +41,7 @@ The lab reports its health through a push-only feed. It sends an allowlisted sum
 
 - ayush.ca (https://github.com/Ayushverma8/Portfolio): his personal site. Hugo served from a Cloudflare Worker, with strict security headers and a live homelab status panel.
 - Domestique (https://ayush.ca/projects/domestique/, source https://github.com/Ayushverma8/hugo-theme-domestique): a free, MIT-licensed Hugo theme for cyclists. It has a ride stats dashboard, a riding calendar heatmap, season charts, goals, ride reports, a bike garage, metric or imperial units, and light and dark mode. Ride stats come from a Strava export. It has no trackers, no cookies and no web fonts.
-- Homelab live status (https://ayush.ca/homelab/): a push-only health feed built with Python, systemd and Cloudflare Workers.
+- Homelab live status (case study: https://ayush.ca/projects/live-status/): a push-only, allowlisted health feed built with Python, systemd, Cloudflare Workers, KV and D1. Zero inbound ports, 90-day uptime history, and an off-site watchdog that emails him if the lab goes silent.
 - Xvarsity (https://github.com/Ayushverma8/Xvarsity): a cleaner student portal for SRM, built by crawling and parsing the official ERP.
 - Unilever BFS Datathon (https://github.com/Ayushverma8/Unilever-BFS-Datathon): a prototype that predicts financial metrics. 1st of 328 teams.
 - Decentralized Voting Machine (https://github.com/Ayushverma8/Decentralized-Voting-Machine): a voting app on the Ethereum blockchain. Won the GUVI Tech Hackathon.
@@ -80,6 +80,7 @@ From the first thaw to the first snow he rides around Canada: long weekend loops
 - https://ayush.ca/ : home
 - https://ayush.ca/homelab/ : live status, uptime and architecture of his homelab
 - https://ayush.ca/projects/ : projects and hackathon wins
+- https://ayush.ca/projects/live-status/ : case study of the zero-inbound-port live status system
 - https://ayush.ca/projects/domestique/ : the Domestique Hugo theme
 - https://ayush.ca/rides/ : cycling statistics
 - https://ayush.ca/contact/ : how to reach him

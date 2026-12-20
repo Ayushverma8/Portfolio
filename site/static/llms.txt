@@ -11,6 +11,7 @@
 
 - [Homelab](https://ayush.ca/homelab/): live status, 90-day uptime and architecture of his homelab
 - [Projects](https://ayush.ca/projects/): infrastructure tools, this site, and hackathon wins (1st of 328 at the Unilever Datathon)
+- [Live status case study](https://ayush.ca/projects/live-status/): how the homelab publishes live health with zero inbound ports
 - [Domestique](https://ayush.ca/projects/domestique/): his open-source Hugo theme for cyclists
 - [Rides](https://ayush.ca/rides/): cycling statistics and the Canadian riding season
 - [Contact](https://ayush.ca/contact/): how to reach him

@@ -7,7 +7,7 @@ wide: true
 featured:
   - { name: "ayush.ca", url: "https://github.com/Ayushverma8/Portfolio", body: "This site. Hugo on a Cloudflare Worker, strict security headers, and a live status panel my homelab pushes to every 5 minutes.", tags: ["hugo", "cloudflare", "security"] }
   - { name: "Domestique", url: "/projects/domestique/", body: "An open-source Hugo theme for cyclists: ride stats, a riding calendar, season charts and goals, built from a Strava export. No trackers, no web fonts.", tags: ["hugo", "open source", "cycling"], badge: "new" }
-  - { name: "Homelab live status", url: "/homelab/", body: "A push-only health feed: the lab sends an allowlisted summary out over HTTPS; nothing on the internet can reach in.", tags: ["python", "systemd", "workers"] }
+  - { name: "Homelab live status", url: "/projects/live-status/", body: "A push-only health feed: the lab sends an allowlisted summary out over HTTPS; nothing on the internet can reach in.", tags: ["python", "systemd", "workers"] }
   - { name: "Xvarsity", url: "https://github.com/Ayushverma8/Xvarsity", body: "A cleaner student portal for SRM, built by crawling and parsing the official ERP.", tags: ["scraping", "web"] }
   - { name: "Unilever Datathon", url: "https://github.com/Ayushverma8/Unilever-BFS-Datathon", body: "Prototype to predict financial metrics. 1st of 328 teams.", tags: ["ml", "python"], badge: "1st / 328" }
   - { name: "Decentralized voting", url: "https://github.com/Ayushverma8/Decentralized-Voting-Machine", body: "A voting app on the Ethereum blockchain. Won the GUVI Tech Hackathon.", tags: ["ethereum", "web3"], badge: "1st" }
