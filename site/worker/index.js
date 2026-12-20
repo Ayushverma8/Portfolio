@@ -3,6 +3,7 @@
 import { onRequestGet, onRequestPost } from "./status.js";
 import { onRequestGet as uptimeGet } from "./uptime.js";
 import { watchdog } from "./watchdog.js";
+import { prerender, LIVE_PATHS } from "./prerender.js";
 
 const CSP = [
   "default-src 'none'",
@@ -79,7 +80,9 @@ async function route(request, env) {
     if (request.method === "POST") return onRequestPost({ request, env });
     return new Response("method not allowed", { status: 405, headers: { allow: "GET, POST" } });
   }
-  return env.ASSETS.fetch(request);
+  const asset = await env.ASSETS.fetch(request);
+  if (request.method === "GET" && LIVE_PATHS.has(url.pathname)) return prerender(asset, env);
+  return asset;
 }
 
 export default {

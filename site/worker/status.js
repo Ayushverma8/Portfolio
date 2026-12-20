@@ -87,21 +87,22 @@ export async function onRequestPost({ request, env }) {
   return json({ ok: true });
 }
 
-export async function onRequestGet({ env }) {
+// The public view of the latest status: what GET returns and what the HTML is filled with.
+export async function summary(env) {
   const stored = await env.STATUS.get(KEY, "json");
-  if (!stored || !stored.latest) return json({ latest: null }, 200, { "cache-control": "public, max-age=60" });
-
+  if (!stored || !stored.latest) return null;
   const day = Date.now() - 24 * 3600 * 1000;
-  const recent = stored.history.filter(([t]) => t >= day);
+  const recent = (stored.history || []).filter(([t]) => t >= day);
   const okSum = recent.reduce((s, [, ok]) => s + ok, 0);
   const totSum = recent.reduce((s, [, , tot]) => s + tot, 0);
-  return json(
-    {
-      latest: stored.latest,
-      availability_24h: totSum ? Math.round((okSum / totSum) * 1000) / 10 : null,
-      spark: recent.slice(-48).map(([, ok, tot]) => (tot ? Math.round((ok / tot) * 100) : 0)),
-    },
-    200,
-    { "cache-control": "public, max-age=60" },
-  );
+  return {
+    latest: stored.latest,
+    availability_24h: totSum ? Math.round((okSum / totSum) * 1000) / 10 : null,
+    spark: recent.slice(-48).map(([, ok, tot]) => (tot ? Math.round((ok / tot) * 100) : 0)),
+  };
+}
+
+export async function onRequestGet({ env }) {
+  const d = await summary(env);
+  return json(d || { latest: null }, 200, { "cache-control": "public, max-age=60" });
 }
