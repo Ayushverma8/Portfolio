@@ -71,5 +71,12 @@
     <span class="tile-label mono">~/since</span>
     <ol class="timeline">{{ range .Params.timeline }}<li><b class="mono">{{ .year }}</b><span>{{ .what }}</span></li>{{ end }}</ol>
   </div>
+
+  {{- with .Params.facts }}
+  <div class="tile t-about">
+    <h2 class="tile-label mono">~/about</h2>
+    <dl class="facts">{{ range . }}<div><dt class="mono">{{ .k }}</dt><dd>{{ with .url }}<a href="{{ . | relURL }}">{{ end }}{{ .v }}{{ with .url }}</a>{{ end }}</dd></div>{{ end }}</dl>
+  </div>
+  {{- end }}
 </section>
 {{ end }}

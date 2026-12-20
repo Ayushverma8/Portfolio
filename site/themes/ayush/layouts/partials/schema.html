@@ -8,7 +8,10 @@
   "image" ("og.png" | absURL)
   "jobTitle" $p.jobTitle
   "address" (dict "@type" "PostalAddress" "addressLocality" $p.locality "addressRegion" $p.region "addressCountry" $p.country)
-  "knowsAbout" (slice "Infrastructure" "DevOps" "Linux" "Proxmox" "Cloudflare" "Terraform" "Python" "Homelabs")
+  "description" $p.description
+  "knowsAbout" (slice "Infrastructure engineering" "DevOps" "Site reliability" "Linux" "Bash" "Python" "Proxmox VE" "Virtualization" "Terraform" "Docker" "Kubernetes" "k3s" "Cloudflare" "Cloudflare Workers" "Zero Trust networking" "Tailscale" "Caddy" "Self-hosting" "Homelabs" "Hugo" "Open source" "Cycling")
+  "award" (slice "1st of 328 teams, Unilever BFS Datathon" "1st place, GUVI Tech Hackathon" "2nd of 210, Engati Botathon 2018")
+  "subjectOf" (dict "@type" "CreativeWork" "name" "Ayush Verma: full profile" "url" ("llms-full.txt" | absURL) "encodingFormat" "text/plain")
   "sameAs" $p.sameAs
 -}}
 {{- $graph := slice $person (dict "@type" "WebSite" "@id" "https://ayush.ca/#website" "url" "https://ayush.ca/" "name" site.Title "inLanguage" "en-CA" "publisher" (dict "@id" "https://ayush.ca/#person")) -}}

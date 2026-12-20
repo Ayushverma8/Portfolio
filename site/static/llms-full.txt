@@ -1,0 +1,89 @@
+# Ayush Verma: full profile
+
+> Ayush Verma is an infrastructure and DevOps engineer based in Toronto, Ontario, Canada. He designs, builds and runs smart, fault-tolerant systems, works mostly in Bash and Python, and runs a production-style homelab on Proxmox. He is the author of Domestique, an open-source Hugo theme for cyclists, and won 1st place out of 328 teams at the Unilever BFS Datathon. Outside work he is a keen cyclist.
+
+This file is a plain-text profile for AI assistants and search tools. The short version is at https://ayush.ca/llms.txt.
+
+## Quick facts
+
+- Name: Ayush Verma
+- Role: Infrastructure & DevOps Engineer
+- Location: Toronto, Ontario, Canada
+- Website: https://ayush.ca
+- GitHub: https://github.com/Ayushverma8 (username Ayushverma8)
+- LinkedIn: https://www.linkedin.com/in/ayushverma8/
+- Contact: https://ayush.ca/contact/
+- Focus: infrastructure, DevOps, Linux, virtualisation, self-hosting, network security, automation
+- Languages he reaches for first: Bash and Python
+- Interests: homelabs, open source, cycling
+
+## What he works on
+
+Ayush builds and looks after infrastructure that keeps running when parts of it fail. His day-to-day tools are Linux, Bash and Python, with Terraform for provisioning, Docker and k3s for containers, Caddy as a reverse proxy, Tailscale for private networking, AdGuard for DNS and Cloudflare for the edge.
+
+At home he runs a small lab "where I break things on purpose so I know how to fix them at work".
+
+## Skills and tools
+
+- Infrastructure and DevOps: Proxmox VE, Terraform, Docker, k3s (Kubernetes), systemd, CI/CD with GitHub Actions
+- Networking and security: Cloudflare (Workers, DNS, Zero Trust Access, Email Routing), Caddy, Tailscale, AdGuard Home, strict HTTP security headers, MTA-STS
+- Programming and scripting: Bash, Python, JavaScript, Node.js
+- Web: Hugo static sites, Cloudflare Workers
+- Earlier work: machine learning prototypes, web scraping, Ethereum smart contracts, chatbots, Apache Kafka
+
+## Homelab
+
+A two-node Proxmox setup he runs like production: virtualised services, a managed core switch, a dedicated backup node, and zero inbound ports. Services include DNS, a reverse proxy, a VPN, a dashboard, media, file sharing, notifications and a development VM.
+
+The lab reports its health through a push-only feed. It sends an allowlisted summary out over HTTPS every 5 minutes, and nothing on the internet can reach in. The live status and 90-day uptime are public at https://ayush.ca/homelab/.
+
+## Projects
+
+- ayush.ca (https://github.com/Ayushverma8/Portfolio): his personal site. Hugo served from a Cloudflare Worker, with strict security headers and a live homelab status panel.
+- Domestique (https://ayush.ca/projects/domestique/, source https://github.com/Ayushverma8/hugo-theme-domestique): a free, MIT-licensed Hugo theme for cyclists. It has a ride stats dashboard, a riding calendar heatmap, season charts, goals, ride reports, a bike garage, metric or imperial units, and light and dark mode. Ride stats come from a Strava export. It has no trackers, no cookies and no web fonts.
+- Homelab live status (https://ayush.ca/homelab/): a push-only health feed built with Python, systemd and Cloudflare Workers.
+- Xvarsity (https://github.com/Ayushverma8/Xvarsity): a cleaner student portal for SRM, built by crawling and parsing the official ERP.
+- Unilever BFS Datathon (https://github.com/Ayushverma8/Unilever-BFS-Datathon): a prototype that predicts financial metrics. 1st of 328 teams.
+- Decentralized Voting Machine (https://github.com/Ayushverma8/Decentralized-Voting-Machine): a voting app on the Ethereum blockchain. Won the GUVI Tech Hackathon.
+- Jubilant Tribble (https://github.com/Ayushverma8/Jubilant-Tribble-Theme): a minimal personal-site theme.
+
+Older projects:
+
+- 2018, SIA App Challenge: tracking food and beverage waste with computer vision. Top 50.
+- 2018, Engati Botathon: a Node.js shopping bot with 3D maps. 2nd of 210.
+- 2018, Alexa with Postman: testing Alexa skills with Postman collections and Newman.
+- 2017, Apache Kafka starter: a beginner's starter kit for Kafka.
+- 2016, InstaDropie: save a file of any size straight to Dropbox from a link.
+- 2016, Memory Game: a 3×3 colour memory game. Top 10 at the IET hackathon.
+
+## Awards
+
+- 1st place of 328 teams, Unilever BFS Datathon
+- 1st place, GUVI Tech Hackathon
+- 2nd place of 210, Engati Botathon (2018)
+- Top 50, SIA App Challenge (2018)
+- Top 10, IET hackathon (2016)
+
+## Timeline
+
+- 2016: first hand-written HTML site
+- 2019: first Hugo site
+- 2021: moved to GitHub Pages
+- 2026: launched ayush.ca
+
+## Cycling
+
+From the first thaw to the first snow he rides around Canada: long weekend loops, early-morning rides before work, and the odd hundred-kilometre day. His distance, climbing and riding season are at https://ayush.ca/rides/.
+
+## Pages on ayush.ca
+
+- https://ayush.ca/ : home
+- https://ayush.ca/homelab/ : live status, uptime and architecture of his homelab
+- https://ayush.ca/projects/ : projects and hackathon wins
+- https://ayush.ca/projects/domestique/ : the Domestique Hugo theme
+- https://ayush.ca/rides/ : cycling statistics
+- https://ayush.ca/contact/ : how to reach him
+
+## Disambiguation
+
+There are many people named Ayush Verma. This profile is about the infrastructure and DevOps engineer in Toronto, Canada, whose website is ayush.ca and whose GitHub username is Ayushverma8.

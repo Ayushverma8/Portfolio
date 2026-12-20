@@ -244,7 +244,7 @@ body.wide { max-width: 62rem; }
 .bento {
   display: grid; gap: 1rem; margin: 0 0 1rem;
   grid-template-columns: repeat(6, 1fr);
-  grid-template-areas: "lab lab lab rides rides rides" "stack stack stack since since since";
+  grid-template-areas: "lab lab lab rides rides rides" "stack stack stack since since since" "about about about about about about";
 }
 .tile {
   position: relative; display: block; padding: 1.1rem 1.2rem 1.2rem;
@@ -258,7 +258,12 @@ a.tile:hover { border-color: var(--accent); box-shadow: 0 14px 30px -22px rgba(0
 .tile-label { font-size: 0.75rem; font-weight: 600; color: var(--accent-2); }
 .tile .more { position: absolute; right: 1.2rem; bottom: 1rem; font-size: 0.75rem; color: var(--link); }
 .t-lab { grid-area: lab; } .t-rides { grid-area: rides; }
-.t-stack { grid-area: stack; } .t-since { grid-area: since; }
+.t-stack { grid-area: stack; } .t-since { grid-area: since; } .t-about { grid-area: about; }
+.t-about h2.tile-label { margin: 0; font-size: 0.75rem; }
+.facts { margin: 0.7rem 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem 1.5rem; font-size: 0.85rem; }
+.facts div { display: grid; grid-template-columns: 3.5rem 1fr; gap: 0.6rem; }
+.facts dt { color: var(--muted); font-size: 0.75rem; padding-top: 0.1rem; }
+.facts dd { margin: 0; }
 
 .svc { list-style: none; padding: 0; margin: 0 0 1.4rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem 0.75rem; font-size: 0.78rem; }
 .svc li { display: flex; align-items: center; gap: 0.4rem; }
@@ -291,7 +296,8 @@ a.tile:hover { border-color: var(--accent); box-shadow: 0 14px 30px -22px rgba(0
 .timeline b { display: block; color: var(--fg); font-size: 0.85rem; }
 
 @media (max-width: 52rem) {
-  .bento { grid-template-columns: 1fr; grid-template-areas: "lab" "rides" "stack" "since"; }
+  .bento { grid-template-columns: 1fr; grid-template-areas: "lab" "rides" "stack" "since" "about"; }
+  .facts { grid-template-columns: 1fr; }
 }
 @media (max-width: 34rem) {
   .timeline { grid-template-columns: 1fr 1fr; row-gap: 1rem; }

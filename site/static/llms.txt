@@ -14,3 +14,7 @@
 - [Domestique](https://ayush.ca/projects/domestique/): his open-source Hugo theme for cyclists
 - [Rides](https://ayush.ca/rides/): cycling statistics and the Canadian riding season
 - [Contact](https://ayush.ca/contact/): how to reach him
+
+## More
+
+- [Full profile](https://ayush.ca/llms-full.txt): skills, every project, awards and timeline in plain text
